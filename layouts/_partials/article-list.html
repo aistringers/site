@@ -1,0 +1,12 @@
+{{ with . }}
+<ul class="article-list">
+  {{ range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · {{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ $a.LinkTitle }}{{ end }}{{ end }}</span>
+  </li>
+  {{ end }}
+</ul>
+{{ else }}
+<p class="empty">No articles yet.</p>
+{{ end }}

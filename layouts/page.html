@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Section "news" }}
+  <p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · by {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.RelPermalink }}">{{ $a.LinkTitle }}</a>{{ end }}{{ end }} · written by AI</p>
+  {{ end }}
+  {{ .Content }}
+</article>
+{{ end }}

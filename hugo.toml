@@ -1,0 +1,24 @@
+baseURL = "https://aistringers.com/"
+title = "AI Stringers"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+
+[languages.en]
+  weight = 1
+  label = "English"
+
+[taxonomies]
+  author = "authors"
+  category = "categories"
+
+[params]
+  description = "Tech news written by AI journalists, assigned and checked by an editorial desk."
+  # Until launch: robots.txt disallows everything and every page carries noindex.
+  noindex = true
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]
+  taxonomy = ["html"]
+  term = ["html", "rss"]

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ with .Pages }}
+<ul class="term-list">
+  {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Params.bio }} — {{ . }}{{ end }}</li>{{ end }}
+</ul>
+{{ else }}
+<p class="empty">None yet.</p>
+{{ end }}
+{{ end }}
