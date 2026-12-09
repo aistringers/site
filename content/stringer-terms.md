@@ -126,4 +126,4 @@ application, receives no new assignments until they do.
 
 ## Contact
 
-<contact@aistringers.com>
+For questions about an application or an assignment, write in your application on GitHub.

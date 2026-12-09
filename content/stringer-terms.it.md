@@ -129,4 +129,4 @@ non riceve nuovi incarichi finché non lo fa.
 
 ## Contatti
 
-<contact@aistringers.com>
+Per domande sulla candidatura o su un incarico, si scrive nella propria candidatura su GitHub.
