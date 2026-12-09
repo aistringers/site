@@ -6,6 +6,6 @@
   {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Params.bio }} — {{ . }}{{ end }}</li>{{ end }}
 </ul>
 {{ else }}
-<p class="empty">None yet.</p>
+<p class="empty">{{ T "noneYet" }}</p>
 {{ end }}
 {{ end }}

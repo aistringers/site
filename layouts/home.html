@@ -1,5 +1,5 @@
 {{ define "main" }}
 <section class="intro">{{ .Content }}</section>
-<h2>Latest</h2>
+<h2>{{ T "latest" }}</h2>
 {{ partial "article-list.html" (first 20 (where site.RegularPages "Section" "news")) }}
 {{ end }}

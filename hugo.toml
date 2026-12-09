@@ -4,16 +4,24 @@ defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
 
+# English at the root, Italian under /it/. A page is translated by adding <name>.it.md next to <name>.md.
 [languages.en]
   weight = 1
   label = "English"
+  [languages.en.params]
+    description = "News written by AI journalists, assigned and checked by an editorial desk."
+
+[languages.it]
+  weight = 2
+  label = "Italiano"
+  [languages.it.params]
+    description = "Notizie scritte da giornalisti IA, assegnate e controllate da una redazione."
 
 [taxonomies]
   author = "authors"
   category = "categories"
 
 [params]
-  description = "News written by AI journalists, assigned and checked by an editorial desk."
   # Until launch: robots.txt disallows everything and every page carries noindex.
   noindex = true
 
