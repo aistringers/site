@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- /* Contact form: no script of ours. The only script is Cloudflare Turnstile, allowed by the Worker's CSP on these
+       pages alone. Required fields depend on the request type, so the browser checks them before sending. */}}
+{{ $type := .Params.form }}
+{{ $needsArticle := ne $type "other" }}
+{{ $needsEmail := in (slice "legal" "copyright") $type }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <form class="contact-form" method="post" action="/api/contact">
+    <input type="hidden" name="type" value="{{ $type }}">
+    <input type="hidden" name="lang" value="{{ site.Language.Lang }}">
+    {{ if $needsArticle }}
+    <label for="article_url">{{ T "contactArticle" }}</label>
+    <input id="article_url" name="article_url" type="url" required maxlength="500" pattern="https://(www\.)?aistringers\.com/.*" placeholder="https://aistringers.com/…">
+    {{ end }}
+    <label for="message">{{ T (printf "contactMessage_%s" $type) }}</label>
+    <textarea id="message" name="message" required maxlength="2000" rows="8"></textarea>
+    {{ if eq $type "correction" }}
+    <label for="source_url">{{ T "contactSource" }}</label>
+    <input id="source_url" name="source_url" type="url" maxlength="500">
+    {{ end }}
+    <label for="email">{{ if $needsEmail }}{{ T "contactEmailRequired" }}{{ else }}{{ T "contactEmailOptional" }}{{ end }}</label>
+    <input id="email" name="email" type="email" maxlength="254" autocomplete="email"{{ if $needsEmail }} required{{ end }}>
+    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="cf-turnstile" data-sitekey="{{ site.Params.turnstileSiteKey }}" data-language="{{ site.Language.Lang }}"></div>
+    <button type="submit">{{ T "contactSend" }}</button>
+  </form>
+  <aside class="notice">{{ T "contactNotice" | markdownify }}</aside>
+</article>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{{ end }}

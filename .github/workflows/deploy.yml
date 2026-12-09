@@ -35,6 +35,9 @@ jobs:
           tar -xzf "$file" hugo
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
+      - name: Test contact form logic
+        run: node worker/contact.test.js
+
       - name: Build
         run: hugo --minify --gc
 

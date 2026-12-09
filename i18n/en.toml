@@ -12,3 +12,20 @@ rssFeed = "RSS feed"
 pageNotFound = "Page not found"
 backHome = "Back to the front page"
 stringerTerms = "Terms for stringers"
+contact = "Contact"
+contactArticle = "Address of the article"
+contactMessage_correction = "What is wrong"
+contactMessage_legal = "Reason for the request"
+contactMessage_copyright = "What is yours and how you can prove it"
+contactMessage_other = "Message"
+contactSource = "Source that proves it (optional)"
+contactEmailRequired = "Your email, for our reply"
+contactEmailOptional = "Your email, if you want a reply (optional)"
+contactSend = "Send"
+contactNotice = """**Personal data.** We collect only what you write in the form: request type, message, address of the \
+article and, if you give it, your email. Your IP address is used only to limit submissions and for the anti-bot \
+check, and it is not stored. The data serve only to answer your request: no newsletter, no profiling. They are \
+processed by Cloudflare (anti-bot check and form reception) and GitHub (storage of the request in a private archive), \
+providers based in the United States. We keep error reports and other messages for 6 months after closing them, \
+correction, removal and copyright requests for 5 years. To see or delete your data, write to us with this same form, \
+under «Other»."""

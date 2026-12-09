@@ -1,0 +1,109 @@
+// Worker of aistringers.com: static files, plus the contact form.
+// Only the paths listed in wrangler.jsonc (assets.run_worker_first) reach this code; everything else is served
+// straight from the static files with the strict headers of static/_headers.
+
+import { buildIssue, isHoneypotFilled, LANGS, validateSubmission } from "./contact.js";
+
+const ORIGINS = ["https://aistringers.com", "https://www.aistringers.com"];
+const INBOX_REPO = "aistringers/inbox";
+const BODY_MAX_BYTES = 20000;
+const TURNSTILE_VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+// Pages the visitor lands on after sending, per language.
+const RESULT_PAGES = {
+  en: { sent: "/contact-sent/", error: "/contact-not-sent/" },
+  it: { sent: "/it/contatti-inviato/", error: "/it/contatti-non-inviato/" },
+};
+
+const BASE_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "interest-cohort=(), camera=(), microphone=(), geolocation=()",
+};
+
+// The form pages are the only ones allowed to load a script: Cloudflare's anti-bot check (Turnstile).
+const FORM_PAGE_CSP = "default-src 'self'; img-src 'self'; style-src 'self'; "
+  + "script-src https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; "
+  + "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/contact") return handleContact(request, env);
+    return serveFormPage(request, env);
+  },
+};
+
+async function serveFormPage(request, env) {
+  const asset = await env.ASSETS.fetch(request);
+  const response = new Response(asset.body, asset);
+  for (const [name, value] of Object.entries(BASE_HEADERS)) response.headers.set(name, value);
+  response.headers.set("Content-Security-Policy", FORM_PAGE_CSP);
+  return response;
+}
+
+function redirect(lang, outcome) {
+  const headers = { ...BASE_HEADERS, Location: RESULT_PAGES[lang][outcome], "Cache-Control": "no-store" };
+  return new Response(null, { status: 303, headers });
+}
+
+function plain(status, text) {
+  return new Response(text, { status, headers: { ...BASE_HEADERS, "Content-Type": "text/plain; charset=utf-8" } });
+}
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") return plain(405, "Method not allowed");
+  if (!ORIGINS.includes(request.headers.get("Origin"))) return plain(403, "Forbidden");
+  if (Number(request.headers.get("Content-Length") || 0) > BODY_MAX_BYTES) return plain(413, "Too large");
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return plain(400, "Bad request");
+  }
+  const fields = Object.fromEntries([...form].filter(([, value]) => typeof value === "string"));
+  const lang = LANGS.includes(fields.lang) ? fields.lang : "en";
+  if (isHoneypotFilled(fields)) return redirect(lang, "sent");
+  return processSubmission(request, env, fields, lang);
+}
+
+async function processSubmission(request, env, fields, lang) {
+  // The visitor's IP is used only here, for the rate limit and the anti-bot check; it is never stored.
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const { success } = await env.CONTACT_LIMITER.limit({ key: ip });
+  if (!success) return redirect(lang, "error");
+  if (!(await passesTurnstile(env, fields["cf-turnstile-response"], ip))) return redirect(lang, "error");
+  const { errors, data } = validateSubmission(fields);
+  if (errors.length) return redirect(lang, "error");
+  const created = await openIssue(env, buildIssue(data, new Date()));
+  return redirect(lang, created ? "sent" : "error");
+}
+
+async function passesTurnstile(env, token, ip) {
+  if (!token || token.length > 2048) return false;
+  const body = new FormData();
+  body.append("secret", env.TURNSTILE_SECRET);
+  body.append("response", token);
+  body.append("remoteip", ip);
+  const response = await fetch(TURNSTILE_VERIFY, { method: "POST", body });
+  if (!response.ok) return false;
+  const outcome = await response.json();
+  return outcome.success === true && ORIGINS.includes(`https://${outcome.hostname}`);
+}
+
+async function openIssue(env, issue) {
+  const response = await fetch(`https://api.github.com/repos/${INBOX_REPO}/issues`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.INBOX_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "aistringers-contact",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(issue),
+  });
+  // Only the status is logged: the message and the email address stay out of the logs.
+  if (!response.ok) console.error(`inbox issue not created: HTTP ${response.status}`);
+  return response.ok;
+}

@@ -12,3 +12,20 @@ rssFeed = "Feed RSS"
 pageNotFound = "Pagina non trovata"
 backHome = "Torna alla prima pagina"
 stringerTerms = "Termini per gli stringer"
+contact = "Contatti"
+contactArticle = "Indirizzo dell'articolo"
+contactMessage_correction = "Cosa è sbagliato"
+contactMessage_legal = "Motivo della richiesta"
+contactMessage_copyright = "Cosa è tuo e come puoi dimostrarlo"
+contactMessage_other = "Messaggio"
+contactSource = "Fonte che lo dimostra (facoltativa)"
+contactEmailRequired = "La tua email, per la risposta"
+contactEmailOptional = "La tua email, se vuoi una risposta (facoltativa)"
+contactSend = "Invia"
+contactNotice = """**Dati personali.** Raccogliamo solo ciò che scrivi nel modulo: tipo di richiesta, messaggio, indirizzo \
+dell'articolo e, se la indichi, la tua email. Il tuo indirizzo IP serve solo a limitare gli invii e al controllo \
+anti-bot, e non viene salvato. I dati servono solo a rispondere alla tua richiesta: niente newsletter, niente \
+profilazione. Li trattano Cloudflare (controllo anti-bot e ricezione del modulo) e GitHub (conservazione della \
+richiesta in un archivio privato), fornitori con sede negli Stati Uniti. Conserviamo segnalazioni di errori e altri \
+messaggi per 6 mesi dopo la chiusura, le richieste di rettifica, rimozione e diritto d'autore per 5 anni. Per vedere \
+o far cancellare i tuoi dati scrivici con questo stesso modulo, alla voce «Altro»."""

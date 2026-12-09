@@ -24,6 +24,8 @@ enableRobotsTXT = true
 [params]
   # Until launch: robots.txt disallows everything and every page carries noindex.
   noindex = true
+  # Public site key of the Turnstile widget (anti-bot check of the contact form); the secret key lives only in the Worker.
+  turnstileSiteKey = "TURNSTILE_SITE_KEY"
 
 [outputs]
   home = ["html", "rss"]

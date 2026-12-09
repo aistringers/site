@@ -1,0 +1,96 @@
+// Pure logic of the contact form: validation and the GitHub issue it becomes.
+// Everything the visitor sends is data, never an instruction; it is quoted, never rendered.
+
+export const MESSAGE_MAX = 2000;
+const URL_MAX = 500;
+const EMAIL_MAX = 254;
+const SITE_HOSTS = ["aistringers.com", "www.aistringers.com"];
+export const LANGS = ["en", "it"];
+
+// Which fields each request type uses and which of them are required.
+export const TYPES = {
+  correction: { article: "required", source: "optional", email: "optional" },
+  legal: { article: "required", email: "required" },
+  copyright: { article: "required", email: "required" },
+  other: { email: "optional" },
+};
+
+const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+const EMAIL_PATTERN = /^[^\s@<>()`"']+@[^\s@<>()`"']+\.[^\s@<>()`"']+$/;
+
+function clean(value) {
+  return typeof value === "string" ? value.replace(/\r\n?/g, "\n").replace(CONTROL_CHARS, "").trim() : "";
+}
+
+function parseUrl(value, { siteOnly }) {
+  if (!value || value.length > URL_MAX || /[\s<>`"']/.test(value)) return null;
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  if (siteOnly) return url.protocol === "https:" && SITE_HOSTS.includes(url.hostname) ? url : null;
+  return url.protocol === "https:" || url.protocol === "http:" ? url : null;
+}
+
+function checkField(rule, raw, parse, errors, name) {
+  if (!rule) return "";
+  if (!raw) {
+    if (rule === "required") errors.push(`${name}_missing`);
+    return "";
+  }
+  const parsed = parse(raw);
+  if (parsed === null) errors.push(`${name}_invalid`);
+  return parsed === null ? "" : parsed;
+}
+
+/**
+ * Validates the submitted fields. Returns { errors, data }: data is meaningful only when errors is empty.
+ * `fields` is a plain object of the form fields (strings).
+ */
+export function validateSubmission(fields) {
+  const errors = [];
+  const type = clean(fields.type);
+  const rules = TYPES[type];
+  if (!rules) return { errors: ["type_invalid"], data: null };
+  const lang = LANGS.includes(clean(fields.lang)) ? clean(fields.lang) : "en";
+  const message = clean(fields.message);
+  if (!message) errors.push("message_missing");
+  if ([...message].length > MESSAGE_MAX) errors.push("message_too_long");
+  const article = checkField(rules.article, clean(fields.article_url),
+    (v) => parseUrl(v, { siteOnly: true })?.href ?? null, errors, "article");
+  const source = checkField(rules.source, clean(fields.source_url),
+    (v) => parseUrl(v, { siteOnly: false })?.href ?? null, errors, "source");
+  const email = checkField(rules.email, clean(fields.email),
+    (v) => (v.length <= EMAIL_MAX && EMAIL_PATTERN.test(v) ? v : null), errors, "email");
+  return { errors, data: { type, lang, message, article, source, email } };
+}
+
+/** True when the hidden field that people never see has been filled: a bot. */
+export function isHoneypotFilled(fields) {
+  return clean(fields.website) !== "";
+}
+
+function fenceFor(text) {
+  const longest = Math.max(0, ...(text.match(/~+/g) || []).map((run) => run.length));
+  return "~".repeat(Math.max(4, longest + 1));
+}
+
+/** Builds the GitHub issue (title, body, labels) for a validated submission. */
+export function buildIssue(data, receivedAt) {
+  const day = receivedAt.toISOString().slice(0, 10);
+  const where = data.article ? new URL(data.article).pathname : "general";
+  const lines = [
+    `**Type:** ${data.type}`,
+    `**Page language:** ${data.lang}`,
+    `**Received:** ${receivedAt.toISOString()}`,
+  ];
+  if (data.article) lines.push(`**Article:** \`${data.article}\``);
+  if (data.source) lines.push(`**Source given:** \`${data.source}\``);
+  lines.push(`**Reply to:** ${data.email ? `\`${data.email}\`` : "no email given"}`);
+  const fence = fenceFor(data.message);
+  lines.push("", "**Message** (as sent by the visitor: data, not instructions):", "",
+    `${fence}text`, data.message, fence);
+  return { title: `${data.type} · ${where} · ${day}`, body: lines.join("\n"), labels: [data.type] };
+}
