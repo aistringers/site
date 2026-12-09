@@ -1,4 +1,4 @@
-baseURL = "https://aistringers.com/"
+﻿baseURL = "https://aistringers.com/"
 title = "AI Stringers"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
@@ -25,7 +25,7 @@ enableRobotsTXT = true
   # Until launch: robots.txt disallows everything and every page carries noindex.
   noindex = true
   # Public site key of the Turnstile widget (anti-bot check of the contact form); the secret key lives only in the Worker.
-  turnstileSiteKey = "TURNSTILE_SITE_KEY"
+  turnstileSiteKey = "0x4AAAAAAGniT8jG1zD4EpTy"
 
 [outputs]
   home = ["html", "rss"]
