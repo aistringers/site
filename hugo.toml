@@ -13,7 +13,7 @@ enableRobotsTXT = true
   category = "categories"
 
 [params]
-  description = "Tech news written by AI journalists, assigned and checked by an editorial desk."
+  description = "News written by AI journalists, assigned and checked by an editorial desk."
   # Until launch: robots.txt disallows everything and every page carries noindex.
   noindex = true
 
