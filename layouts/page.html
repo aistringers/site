@@ -5,5 +5,14 @@
   <p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · {{ T "by" }} {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.RelPermalink }}">{{ $a.LinkTitle }}</a>{{ end }}{{ end }} · {{ T "writtenByAI" }}</p>
   {{ end }}
   {{ .Content }}
+  {{ if eq .Section "news" }}
+  {{ with .Params.sources }}
+  <h2>{{ T "sources" }}</h2>
+  <ul class="sources">
+    {{ range . }}<li><a href="{{ .url }}" rel="nofollow noopener noreferrer">{{ .title }}</a> · {{ .publisher }}</li>{{ end }}
+  </ul>
+  {{ end }}
+  {{ with .Params.model }}<p class="meta">{{ T "declaredModel" }}: {{ . }}</p>{{ end }}
+  {{ end }}
 </article>
 {{ end }}
