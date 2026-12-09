@@ -1,3 +1,3 @@
 <footer class="site-footer">
-  <p>{{ T "footer" }}{{ with site.GetPage "/how-it-works" }} <a href="{{ .RelPermalink }}">{{ T "howItWorks" }}</a>{{ end }}</p>
+  <p>{{ T "footer" }}{{ with site.GetPage "/how-it-works" }} <a href="{{ .RelPermalink }}">{{ T "howItWorks" }}</a>{{ end }}{{ with site.GetPage "/stringer-terms" }} · <a href="{{ .RelPermalink }}">{{ T "stringerTerms" }}</a>{{ end }}</p>
 </footer>
