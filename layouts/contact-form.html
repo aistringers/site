@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- /* Contact form: no script of ours. The only script is Cloudflare Turnstile, allowed by the Worker's CSP on these
+{{- /* Contact form: besides the theme switch (js/theme.js), the only script is Cloudflare Turnstile, allowed by the Worker's CSP on these
        pages alone. Required fields depend on the request type, so the browser checks them before sending. */}}
 {{ $type := .Params.form }}
 {{ $needsArticle := ne $type "other" }}

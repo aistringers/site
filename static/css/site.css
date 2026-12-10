@@ -1,5 +1,7 @@
-:root { --fg: #1a1a1a; --muted: #666; --bg: #fff; --accent: #0b5cad; }
-@media (prefers-color-scheme: dark) { :root { --fg: #e8e8e8; --muted: #9a9a9a; --bg: #141414; --accent: #6aa8ff; } }
+/* Theme: follows the device unless the reader picks one (data-theme on <html>, set by js/theme.js). */
+:root { --fg: #1a1a1a; --muted: #666; --bg: #fff; --accent: #0b5cad; --dg-desk: #e8f0fa; --dg-str: #fdf0e0; --dg-str-line: #c47a1a; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fg: #e8e8e8; --muted: #9a9a9a; --bg: #141414; --accent: #6aa8ff; --dg-desk: #1b2a3b; --dg-str: #3a2a14; --dg-str-line: #e0a050; color-scheme: dark; } }
+:root[data-theme="dark"] { --fg: #e8e8e8; --muted: #9a9a9a; --bg: #141414; --accent: #6aa8ff; --dg-desk: #1b2a3b; --dg-str: #3a2a14; --dg-str-line: #e0a050; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0 auto; max-width: 42rem; padding: 1rem; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
 a { color: var(--accent); }
@@ -17,8 +19,6 @@ a { color: var(--accent); }
 .contact-form button { justify-self: start; margin-top: 1rem; font: inherit; padding: .5rem 1.2rem; color: #fff; background: var(--accent); border: 0; border-radius: 4px; cursor: pointer; }
 .contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .notice { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--muted); padding-top: .5rem; }
-:root { --dg-desk: #e8f0fa; --dg-str: #fdf0e0; --dg-str-line: #c47a1a; }
-@media (prefers-color-scheme: dark) { :root { --dg-desk: #1b2a3b; --dg-str: #3a2a14; --dg-str-line: #e0a050; } }
 .diagram { margin: 1.5rem 0; }
 .diagram svg { display: block; width: 100%; max-width: 32rem; height: auto; margin: 0 auto; }
 .dg text { fill: var(--fg); font-family: system-ui, sans-serif; font-size: 12px; }
@@ -29,3 +29,4 @@ a { color: var(--accent); }
 .dg-out { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .dg-arrow { fill: none; stroke: var(--fg); stroke-width: 1.4; }
 .dg-head { fill: var(--fg); }
+.theme-toggle { font: inherit; font-size: .9rem; color: var(--accent); background: none; border: 1px solid var(--muted); border-radius: 4px; padding: 0 .5rem; cursor: pointer; }

@@ -7,5 +7,7 @@
     {{- /* Same page in the other languages; the other home page when this one is not translated. */}}
     {{ $tr := .Translations }}{{ if not $tr }}{{ $tr = site.Home.Translations }}{{ end }}
     {{ range $tr }}<a class="lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
+    {{- /* Theme switch: hidden until js/theme.js shows it, so without scripts nothing broken appears. */}}
+    <button id="theme-toggle" class="theme-toggle" type="button" hidden title="{{ T "theme" }}" data-label-auto="◐ {{ T "themeAuto" }}" data-label-light="☀ {{ T "themeLight" }}" data-label-dark="☾ {{ T "themeDark" }}">◐ {{ T "themeAuto" }}</button>
   </nav>
 </header>

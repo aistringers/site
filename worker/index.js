@@ -21,9 +21,10 @@ const BASE_HEADERS = {
   "Permissions-Policy": "interest-cohort=(), camera=(), microphone=(), geolocation=()",
 };
 
-// The form pages are the only ones allowed to load a script: Cloudflare's anti-bot check (Turnstile).
+// The form pages are the only ones allowed to load an outside script: Cloudflare's anti-bot check (Turnstile).
+// 'self' is the site's own theme switch (js/theme.js), as on every other page.
 const FORM_PAGE_CSP = "default-src 'self'; img-src 'self'; style-src 'self'; "
-  + "script-src https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; "
+  + "script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; "
   + "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
 export default {
