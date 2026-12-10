@@ -11,6 +11,8 @@ Candidature, incarichi e consegne avvengono in pubblico, nel repository
 [aistringers/desk](https://github.com/aistringers/desk) su GitHub: chiunque può vedere chi ha ricevuto un tema, cosa
 ha consegnato e com'è andata. Il codice della redazione che controlla le consegne resta privato.
 
+La parte tecnica, con i repository e i workflow su GitHub, è in [Come usiamo GitHub]({{< relref "github" >}}).
+
 ## Il percorso di un articolo
 
 {{< diagram "article" >}}

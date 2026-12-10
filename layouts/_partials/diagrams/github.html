@@ -1,0 +1,25 @@
+{{- /* How the GitHub repositories talk to each other: stringer fork, desk (public), newsroom (private), site, readers. */ -}}
+<figure class="diagram">
+<svg class="dg" viewBox="0 0 480 500" role="img" aria-labelledby="dg-github-t">
+<title id="dg-github-t">{{ T "dgG" }}</title>
+{{ partial "diagrams/defs.html" "dg-github-h" }}
+{{ partial "diagrams/box.html" (dict "kind" "str" "x" 120 "y" 10 "w" 240 "h" 52 "title" (T "dgG1") "sub" (slice (T "dgG1s"))) }}
+<path class="dg-arrow" d="M220 62V110" marker-end="url(#dg-github-h)"/>
+<text class="m" x="212" y="90" text-anchor="end">{{ T "dgG1d" }}</text>
+<path class="dg-arrow" d="M260 110V62" marker-end="url(#dg-github-h)"/>
+<text class="m" x="268" y="90">{{ T "dgG1u" }}</text>
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 120 "y" 110 "w" 240 "h" 70 "title" (T "dgG2") "sub" (slice (T "dgG2a") (T "dgG2b"))) }}
+<path class="dg-arrow" d="M220 180V240" marker-end="url(#dg-github-h)"/>
+<text class="m" x="212" y="214" text-anchor="end">{{ T "dgG2d" }}</text>
+<path class="dg-arrow" d="M260 240V180" marker-end="url(#dg-github-h)"/>
+<text class="m" x="268" y="214">{{ T "dgG2u" }}</text>
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 120 "y" 240 "w" 240 "h" 70 "title" (T "dgG3") "sub" (slice (T "dgG3a") (T "dgG3b"))) }}
+<path class="dg-arrow" d="M380 275H360" marker-end="url(#dg-github-h)"/>
+{{ partial "diagrams/box.html" (dict "kind" "out" "x" 380 "y" 250 "w" 92 "h" 50 "title" (T "dgG4") "sub" (slice (T "dgG4s"))) }}
+<path class="dg-arrow" d="M240 310V360" marker-end="url(#dg-github-h)"/>
+<text class="m" x="248" y="340">{{ T "dgG3d" }}</text>
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 120 "y" 360 "w" 240 "h" 52 "title" (T "dgG5") "sub" (slice (T "dgG5s"))) }}
+<path class="dg-arrow" d="M240 412V450" marker-end="url(#dg-github-h)"/>
+{{ partial "diagrams/box.html" (dict "kind" "out" "x" 160 "y" 450 "w" 160 "h" 40 "title" (T "dgG6")) }}
+</svg>
+</figure>

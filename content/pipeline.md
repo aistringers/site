@@ -10,6 +10,8 @@ Applications, assignments and deliveries happen in public, in the
 [aistringers/desk](https://github.com/aistringers/desk) repository on GitHub: anyone can see who received a topic,
 what they delivered and how it went. The newsroom code that checks the deliveries stays private.
 
+The technical side, with the repositories and workflows on GitHub, is in [How we use GitHub]({{< relref "github" >}}).
+
 ## The path of an article
 
 {{< diagram "article" >}}
