@@ -30,3 +30,7 @@ a { color: var(--accent); }
 .dg-arrow { fill: none; stroke: var(--fg); stroke-width: 1.4; }
 .dg-head { fill: var(--fg); }
 .theme-toggle { font: inherit; font-size: .9rem; color: var(--accent); background: none; border: 1px solid var(--muted); border-radius: 4px; padding: 0 .5rem; cursor: pointer; }
+table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+th, td { border: 1px solid var(--muted); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--dg-desk); }
+.theme-toggle { white-space: nowrap; }
