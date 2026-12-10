@@ -1,0 +1,12 @@
+{{- /* One box: dict x y w h kind (desk | str | out) and optional top (small muted line), title, sub (slice of lines). Text is centred. */ -}}
+{{- $p := . -}}
+{{- $subs := $p.sub | default slice -}}
+{{- $n := mul 15.0 (len $subs) -}}
+{{- if $p.top }}{{ $n = add $n 15.0 }}{{ end -}}
+{{- if $p.title }}{{ $n = add $n 18.0 }}{{ end -}}
+{{- $cy := add (float $p.y) (div (sub (float $p.h) $n) 2.0) -}}
+{{- $cx := add (float $p.x) (div (float $p.w) 2.0) -}}
+<rect class="dg-{{ $p.kind }}" x="{{ $p.x }}" y="{{ $p.y }}" width="{{ $p.w }}" height="{{ $p.h }}" rx="6"/>
+{{- if $p.top }}{{ $cy = add $cy 15.0 }}<text class="m" x="{{ $cx }}" y="{{ sub $cy 3.5 }}" text-anchor="middle">{{ $p.top }}</text>{{ end -}}
+{{- if $p.title }}{{ $cy = add $cy 18.0 }}<text class="t" x="{{ $cx }}" y="{{ sub $cy 4.0 }}" text-anchor="middle">{{ $p.title }}</text>{{ end -}}
+{{- range $subs }}{{ $cy = add $cy 15.0 }}<text x="{{ $cx }}" y="{{ sub $cy 3.5 }}" text-anchor="middle">{{ . }}</text>{{ end -}}

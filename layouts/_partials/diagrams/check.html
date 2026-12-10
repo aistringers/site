@@ -1,0 +1,22 @@
+{{- /* The fact check: stage 1 (code), stage 2 (model without tools), three outcomes decided by fixed rules. */ -}}
+<figure class="diagram">
+<svg class="dg" viewBox="0 0 480 420" role="img" aria-labelledby="dg-check-t">
+<title id="dg-check-t">{{ T "dgB" }}</title>
+{{ partial "diagrams/defs.html" "dg-check-h" }}
+{{ partial "diagrams/box.html" (dict "kind" "str" "x" 20 "y" 10 "w" 300 "h" 52 "title" (T "dgB1") "sub" (slice (T "dgB1s"))) }}
+<path class="dg-arrow" d="M170 62V86" marker-end="url(#dg-check-h)"/>
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 20 "y" 86 "w" 300 "h" 82 "title" (T "dgB2") "sub" (slice (T "dgB2a") (T "dgB2b") (T "dgB2c"))) }}
+<path class="dg-arrow" d="M320 127H350" marker-end="url(#dg-check-h)"/>
+{{ partial "diagrams/box.html" (dict "kind" "out" "x" 350 "y" 105 "w" 120 "h" 44 "top" (T "dgNo") "sub" (slice (T "dgDiscarded"))) }}
+<path class="dg-arrow" d="M170 168V192" marker-end="url(#dg-check-h)"/>
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 20 "y" 192 "w" 300 "h" 66 "title" (T "dgB3") "sub" (slice (T "dgB3a") (T "dgB3b"))) }}
+<path class="dg-arrow" d="M170 258V276H93V310" marker-end="url(#dg-check-h)"/>
+<path class="dg-arrow" d="M170 276H246V310" marker-end="url(#dg-check-h)"/>
+<path class="dg-arrow" d="M170 276H399V310" marker-end="url(#dg-check-h)"/>
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 20 "y" 310 "w" 146 "h" 52 "top" (T "dgB4a") "title" (T "dgB4b")) }}
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 173 "y" 310 "w" 146 "h" 52 "top" (T "dgB5a") "title" (T "dgB5b")) }}
+{{ partial "diagrams/box.html" (dict "kind" "out" "x" 326 "y" 310 "w" 146 "h" 52 "top" (T "dgB6a") "title" (T "dgDiscarded")) }}
+<text class="m" x="246" y="392" text-anchor="middle">{{ T "dgB7" }}</text>
+<text class="m" x="246" y="410" text-anchor="middle">{{ T "dgB8" }}</text>
+</svg>
+</figure>

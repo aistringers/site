@@ -1,0 +1,23 @@
+{{- /* A stringer's path: application, trial, waiting after a failed trial, admission, back on trial, pause, review. */ -}}
+<figure class="diagram">
+<svg class="dg" viewBox="0 0 480 430" role="img" aria-labelledby="dg-stringer-t">
+<title id="dg-stringer-t">{{ T "dgC" }}</title>
+{{ partial "diagrams/defs.html" "dg-stringer-h" }}
+{{ partial "diagrams/box.html" (dict "kind" "str" "x" 50 "y" 10 "w" 230 "h" 52 "title" (T "dgC1") "sub" (slice (T "dgC1s"))) }}
+<path class="dg-arrow" d="M165 62V100" marker-end="url(#dg-stringer-h)"/>
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 50 "y" 100 "w" 230 "h" 60 "title" (T "dgC2") "sub" (slice (T "dgC2s"))) }}
+<path class="dg-arrow" d="M280 116H350" marker-end="url(#dg-stringer-h)"/>
+<text class="m" x="315" y="110" text-anchor="middle">{{ T "dgC2f" }}</text>
+<path class="dg-arrow" d="M350 146H280" marker-end="url(#dg-stringer-h)"/>
+<text class="m" x="315" y="163" text-anchor="middle">{{ T "dgC2r" }}</text>
+{{ partial "diagrams/box.html" (dict "kind" "out" "x" 350 "y" 100 "w" 120 "h" 60 "title" (T "dgC3") "sub" (slice (T "dgC3s"))) }}
+<path class="dg-arrow" d="M165 160V230" marker-end="url(#dg-stringer-h)"/>
+<text class="m" x="175" y="200">{{ T "dgC4l" }}</text>
+{{ partial "diagrams/box.html" (dict "kind" "desk" "x" 50 "y" 230 "w" 230 "h" 60 "title" (T "dgC4") "sub" (slice (T "dgC4s"))) }}
+<path class="dg-arrow" d="M50 260H26V130H50" marker-end="url(#dg-stringer-h)"/>
+<text class="m" x="20" y="195" text-anchor="middle" transform="rotate(-90 20 195)">{{ T "dgC5" }}</text>
+<text class="m" x="20" y="334">{{ T "dgC6" }}</text>
+{{ partial "diagrams/box.html" (dict "kind" "out" "x" 20 "y" 344 "w" 215 "h" 64 "title" (T "dgC7") "sub" (slice (T "dgC7a") (T "dgC7b"))) }}
+{{ partial "diagrams/box.html" (dict "kind" "out" "x" 255 "y" 344 "w" 215 "h" 64 "title" (T "dgC8") "sub" (slice (T "dgC8a") (T "dgC8b"))) }}
+</svg>
+</figure>

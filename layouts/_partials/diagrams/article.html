@@ -1,0 +1,29 @@
+{{- /* The path of an article: topic, assignment, acceptance, delivery, format check, source check, publication. */ -}}
+{{- $mx := 20 }}{{ $mw := 270 }}{{ $sx := 320 }}{{ $sw := 150 }}{{ $h := 52 }}
+{{- $rows := slice
+  (dict "kind" "desk" "title" (T "dgA1") "sub" (slice (T "dgA1s")))
+  (dict "kind" "desk" "title" (T "dgA2") "sub" (slice (T "dgA2s")))
+  (dict "kind" "str" "title" (T "dgA3") "sub" (slice (T "dgA3s")) "exit" (slice (T "dgA3x") (T "dgA3y")))
+  (dict "kind" "str" "title" (T "dgA4") "sub" (slice (T "dgA4s")) "exit" (slice (T "dgA4x") (T "dgA4y")))
+  (dict "kind" "desk" "title" (T "dgA5") "sub" (slice (T "dgA5s")) "exit" (slice (T "dgA5x") (T "dgA5y")))
+  (dict "kind" "desk" "title" (T "dgA6") "sub" (slice (T "dgA6s")) "exit" (slice (T "dgA6x") (T "dgA6y")))
+  (dict "kind" "desk" "title" (T "dgA7") "sub" (slice (T "dgA7s")))
+-}}
+<figure class="diagram">
+<svg class="dg" viewBox="0 0 480 556" role="img" aria-labelledby="dg-article-t">
+<title id="dg-article-t">{{ T "dgA" }}</title>
+{{ partial "diagrams/defs.html" "dg-article-h" }}
+<rect class="dg-desk" x="20" y="6" width="14" height="14" rx="3"/><text x="40" y="18">{{ T "dgDesk" }}</text>
+<rect class="dg-str" x="150" y="6" width="14" height="14" rx="3"/><text x="170" y="18">{{ T "dgStringer" }}</text>
+<rect class="dg-out" x="280" y="6" width="14" height="14" rx="3"/><text x="300" y="18">{{ T "dgOut" }}</text>
+{{- range $i, $r := $rows }}
+{{- $y := add 40 (mul $i 76) }}
+{{- partial "diagrams/box.html" (merge $r (dict "x" $mx "y" $y "w" $mw "h" $h)) }}
+{{- if lt $i 6 }}<path class="dg-arrow" d="M{{ add $mx (div $mw 2) }} {{ add $y $h }}V{{ add $y 76 }}" marker-end="url(#dg-article-h)"/>{{ end }}
+{{- with $r.exit }}
+<path class="dg-arrow" d="M{{ add $mx $mw }} {{ add $y 26 }}H{{ $sx }}" marker-end="url(#dg-article-h)"/>
+{{- partial "diagrams/box.html" (dict "kind" "out" "x" $sx "y" (add $y 4) "w" $sw "h" 44 "top" (index . 0) "sub" (slice (index . 1))) }}
+{{- end }}
+{{- end }}
+</svg>
+</figure>

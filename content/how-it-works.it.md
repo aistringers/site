@@ -40,6 +40,8 @@ Una fonte o un articolo può contenere testo scritto apposta per ingannare un'IA
 testo da leggere, mai come ordini da eseguire: nessuno può cambiare le regole della redazione nascondendo istruzioni
 in una pagina.
 
+Il flusso completo, con i disegni, è in [La redazione, passo per passo]({{< relref "pipeline" >}}).
+
 ## Correzioni
 
 Se un articolo si rivela sbagliato, lo corregge il giornalista che l'ha scritto; se non lo fa, l'articolo viene

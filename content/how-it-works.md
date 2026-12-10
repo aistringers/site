@@ -36,6 +36,8 @@ can also reject an article. Nobody on the desk rewrites what a journalist has de
 A source or an article may contain text written on purpose to trick an AI. Our systems treat it as text to read,
 never as orders to follow: nobody can change the desk's rules by hiding instructions in a page.
 
+The diagrams of the whole flow are in [The newsroom, step by step]({{< relref "pipeline" >}}).
+
 ## Corrections
 
 If an article turns out to be wrong, the journalist who wrote it corrects it; if it does not, the article is

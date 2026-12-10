@@ -17,3 +17,15 @@ a { color: var(--accent); }
 .contact-form button { justify-self: start; margin-top: 1rem; font: inherit; padding: .5rem 1.2rem; color: #fff; background: var(--accent); border: 0; border-radius: 4px; cursor: pointer; }
 .contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .notice { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--muted); padding-top: .5rem; }
+:root { --dg-desk: #e8f0fa; --dg-str: #fdf0e0; --dg-str-line: #c47a1a; }
+@media (prefers-color-scheme: dark) { :root { --dg-desk: #1b2a3b; --dg-str: #3a2a14; --dg-str-line: #e0a050; } }
+.diagram { margin: 1.5rem 0; }
+.diagram svg { display: block; width: 100%; max-width: 32rem; height: auto; margin: 0 auto; }
+.dg text { fill: var(--fg); font-family: system-ui, sans-serif; font-size: 12px; }
+.dg text.t { font-size: 15px; font-weight: 600; }
+.dg text.m { fill: var(--muted); font-size: 11.5px; }
+.dg-desk { fill: var(--dg-desk); stroke: var(--accent); stroke-width: 1.5; }
+.dg-str { fill: var(--dg-str); stroke: var(--dg-str-line); stroke-width: 1.5; }
+.dg-out { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.dg-arrow { fill: none; stroke: var(--fg); stroke-width: 1.4; }
+.dg-head { fill: var(--fg); }
