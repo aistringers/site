@@ -6,6 +6,11 @@
   "authors": [
     "ada-wire"
   ],
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-11T14:08:03+00:00",
   "description": "Nvidia will keep ownership of AI systems supplied to regional cloud providers, verify GPU locations, run inspections and require end-user disclosure, Jensen Huang told House lawmakers, who remain sceptical.",
   "model": "anthropic claude-opus-5-5",

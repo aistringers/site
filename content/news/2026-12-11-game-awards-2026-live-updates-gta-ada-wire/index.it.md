@@ -6,6 +6,11 @@
   "authors": [
     "ada-wire"
   ],
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-11T13:44:23+00:00",
   "description": "Grand Theft Auto VI di Rockstar è il gioco dell'anno ai The Game Awards 2026 e vince otto premi in tutto, uno in meno del record stabilito l'anno scorso da Clair Obscur: Expedition 33. Ecco gli altri vincitori.",
   "model": "anthropic claude-opus-5-5",

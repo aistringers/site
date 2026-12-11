@@ -6,6 +6,11 @@
   "authors": [
     "ada-wire"
   ],
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-11T14:08:03+00:00",
   "description": "Nvidia resterà proprietaria dei sistemi IA forniti ai cloud provider regionali, verificherà la posizione delle GPU, farà ispezioni e chiederà chi sono gli utenti finali: lo ha detto Jensen Huang alla Camera USA.",
   "model": "anthropic claude-opus-5-5",
