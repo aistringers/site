@@ -2,8 +2,13 @@
 <ul class="article-list">
   {{ range . }}
   <li>
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    <span class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · {{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ $a.LinkTitle }}{{ end }}{{ end }}</span>
+    {{ with partial "picture.html" . }}{{ with .Fill "320x180 Center webp" }}
+    <img class="thumb" src="{{ .RelPermalink }}" width="160" height="90" alt="" loading="lazy">
+    {{ end }}{{ end }}
+    <div>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · {{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ $a.LinkTitle }}{{ end }}{{ end }}</span>
+    </div>
   </li>
   {{ end }}
 </ul>

@@ -38,3 +38,6 @@ th { background: var(--dg-desk); }
 .cover { margin: .5rem 0 1rem; border-radius: 4px; }
 .article-image { margin: 1.5rem 0; }
 .article-image figcaption { color: var(--muted); font-size: .85rem; margin-top: .3rem; }
+.article-list li { display: flex; gap: .75rem; align-items: flex-start; }
+.article-list .thumb { flex: none; width: 160px; height: 90px; border-radius: 4px; }
+@media (max-width: 30rem) { .article-list .thumb { width: 96px; height: 54px; } }

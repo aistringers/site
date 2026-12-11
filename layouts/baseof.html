@@ -13,8 +13,8 @@
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{- with partial "cover.html" . }}
-  <meta property="og:image" content="{{ .Permalink }}">
+  {{- with (partial "picture.html" .) | default (partial "cover.html" .) }}
+  <meta property="og:image" content="{{ (.Fill "1200x630 Center jpg").Permalink }}">
   <meta name="twitter:card" content="summary_large_image">
   {{- end }}
   {{- end }}

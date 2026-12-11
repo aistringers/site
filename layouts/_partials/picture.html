@@ -1,0 +1,8 @@
+{{- /* The picture of a news article: our AI cover (front matter `cover`, written by the newsroom for articles
+published without images), else the first image of the article; false when it has neither. */ -}}
+{{- $picture := false -}}
+{{- with .Params.cover }}{{ with $.Resources.Get .file }}{{ $picture = . }}{{ end }}{{ end -}}
+{{- if not $picture -}}
+{{- range first 1 (.Params.images | default slice) }}{{ with $.Resources.Get .file }}{{ $picture = . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $picture -}}
