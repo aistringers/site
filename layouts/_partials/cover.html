@@ -1,0 +1,9 @@
+{{- /* Cover of an article, made by us at build time: section and title written on a fixed background
+(assets/images/cover-base.png) with Hugo's bundled font. No outside file, no licence question. Returns the image. */ -}}
+{{- $base := resources.Get "images/cover-base.png" -}}
+{{- $section := upper (.Params.section | default "news") -}}
+{{- $cover := $base.Filter
+  (images.Text $section (dict "color" "#6aa8ff" "size" 34 "x" 60 "y" 60))
+  (images.Text .Title (dict "color" "#e8e8e8" "size" 60 "linespacing" 14 "x" 60 "y" 140))
+  (images.Text site.Title (dict "color" "#9a9a9a" "size" 30 "x" 200 "y" 545)) -}}
+{{- return $cover -}}

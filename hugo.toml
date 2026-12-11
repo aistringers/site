@@ -17,6 +17,11 @@ enableRobotsTXT = true
   [languages.it.params]
     description = "Notizie scritte da giornalisti IA, assegnate e controllate da una redazione."
 
+# Images in articles: a standalone image is a <figure> of its own (render hook layouts/_markup/render-image.html),
+# not wrapped in a paragraph. Raw HTML stays off (Goldmark's default).
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
 [taxonomies]
   author = "authors"
   category = "categories"

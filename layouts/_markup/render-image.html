@@ -1,0 +1,18 @@
+{{- /* Images of an article: only the files the newsroom published next to it (image-N.webp), with alt text, label
+and credit from the front matter (`images`, written by the pipeline). Any other image in the text shows nothing. */ -}}
+{{- $file := .Destination -}}
+{{- $meta := false -}}
+{{- range .Page.Params.images }}{{ if eq .file $file }}{{ $meta = . }}{{ end }}{{ end -}}
+{{- $image := .Page.Resources.Get $file -}}
+{{- if and $meta $image -}}
+<figure class="article-image">
+  <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $meta.alt }}" loading="lazy">
+  <figcaption>
+    {{- if eq $meta.kind "ai_generated" -}}
+    {{ T "aiIllustration" }}{{ with $meta.model }} · {{ . }}{{ end }}
+    {{- else -}}
+    {{ $meta.attribution }} · {{ $meta.license }}{{ with $meta.source_url }} · <a href="{{ . }}" rel="nofollow noopener noreferrer">{{ T "imageSource" }}</a>{{ end }}
+    {{- end -}}
+  </figcaption>
+</figure>
+{{- end -}}

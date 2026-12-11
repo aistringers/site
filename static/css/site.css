@@ -34,3 +34,7 @@ table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1re
 th, td { border: 1px solid var(--muted); padding: .35rem .6rem; text-align: left; vertical-align: top; }
 th { background: var(--dg-desk); }
 .theme-toggle { white-space: nowrap; }
+.cover, .article-image img { display: block; max-width: 100%; height: auto; }
+.cover { margin: .5rem 0 1rem; border-radius: 4px; }
+.article-image { margin: 1.5rem 0; }
+.article-image figcaption { color: var(--muted); font-size: .85rem; margin-top: .3rem; }
