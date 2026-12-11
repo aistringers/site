@@ -5,10 +5,16 @@
   <p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · {{ T "by" }} {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.RelPermalink }}">{{ $a.LinkTitle }}</a>{{ end }}{{ end }} · {{ T "writtenByAI" }}</p>
   {{ end }}
   {{ if eq .Section "news" }}
-  {{ with and .Params.cover (partial "picture.html" .) }}{{ with .Process "webp q85" }}
+  {{ with partial "lead.html" . }}{{ $lead := . }}{{ with .resource.Fill "1024x576 Center webp q85" }}
   <figure class="article-image">
-    <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
-    <figcaption>{{ T "aiIllustration" }}{{ with $.Params.cover.model }} · {{ . }}{{ end }}</figcaption>
+    <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $lead.alt }}">
+    <figcaption>
+      {{- if eq $lead.kind "ai_generated" -}}
+      {{ T "aiIllustration" }}{{ with $lead.model }} · {{ . }}{{ end }}
+      {{- else -}}
+      {{ $lead.attribution }} · {{ $lead.license }}{{ with $lead.source_url }} · <a href="{{ . }}" rel="nofollow noopener noreferrer">{{ T "imageSource" }}</a>{{ end }}
+      {{- end -}}
+    </figcaption>
   </figure>
   {{ end }}{{ else }}{{ with partial "cover.html" . }}{{ with .Process "webp" }}
   <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">

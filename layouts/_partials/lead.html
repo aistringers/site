@@ -1,0 +1,19 @@
+{{- /* The picture at the top of a news article, always cut to 16:9 (asked by the user on 2026-12-11, so that every
+article opens the same way): our AI cover (front matter `cover`), else the stringer's first image when it is at least
+1200 pixels wide (the newsroom stores images at most 1200 wide, so 1200 means the original was large enough). That
+image is then left out of the text. Returns a dict (file, resource, kind, model, alt, attribution, license,
+source_url) or false: then the page shows the card with section and title. */ -}}
+{{- $lead := false -}}
+{{- with .Params.cover -}}
+  {{- with $.Resources.Get .file -}}
+    {{- $lead = dict "file" $.Params.cover.file "resource" . "kind" "ai_generated" "model" ($.Params.cover.model | default "") "alt" "" -}}
+  {{- end -}}
+{{- else -}}
+  {{- range first 1 (.Params.images | default slice) -}}
+    {{- $meta := . -}}
+    {{- with $.Resources.Get .file -}}{{- if ge .Width 1200 -}}
+      {{- $lead = merge $meta (dict "resource" .) -}}
+    {{- end -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $lead -}}

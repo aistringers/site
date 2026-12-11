@@ -1,9 +1,12 @@
 {{- /* Images of an article: only the files the newsroom published next to it (image-N.webp), with alt text, label
-and credit from the front matter (`images`, written by the pipeline). Any other image in the text shows nothing. */ -}}
+and credit from the front matter (`images`, written by the pipeline). Any other image in the text shows nothing, and
+neither does the image already shown at the top of the page (`lead.html`). */ -}}
 {{- $file := .Destination -}}
 {{- $meta := false -}}
 {{- range .Page.Params.images }}{{ if eq .file $file }}{{ $meta = . }}{{ end }}{{ end -}}
 {{- $image := .Page.Resources.Get $file -}}
+{{- $lead := partial "lead.html" .Page -}}
+{{- if and $lead (eq $lead.file $file) }}{{ $meta = false }}{{ end -}}
 {{- if and $meta $image -}}
 <figure class="article-image">
   <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $meta.alt }}" loading="lazy">
