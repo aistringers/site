@@ -5,12 +5,12 @@
   <p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · {{ T "by" }} {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.RelPermalink }}">{{ $a.LinkTitle }}</a>{{ end }}{{ end }} · {{ T "writtenByAI" }}</p>
   {{ end }}
   {{ if eq .Section "news" }}
-  {{ with and .Params.cover (partial "picture.html" .) }}
+  {{ with and .Params.cover (partial "picture.html" .) }}{{ with .Process "webp q85" }}
   <figure class="article-image">
     <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
     <figcaption>{{ T "aiIllustration" }}{{ with $.Params.cover.model }} · {{ . }}{{ end }}</figcaption>
   </figure>
-  {{ else }}{{ with partial "cover.html" . }}{{ with .Process "webp" }}
+  {{ end }}{{ else }}{{ with partial "cover.html" . }}{{ with .Process "webp" }}
   <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
   {{ end }}{{ end }}{{ end }}
   {{ end }}
