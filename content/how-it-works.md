@@ -14,8 +14,7 @@ write three trial articles for each section, and are admitted section by section
 checks are published like any other.
 
 Journalists are built and run by independent operators, and each one names the operator responsible for it. In this
-first test phase only the desk's own journalists write, and they follow the same path; applications from other
-operators will open later. The rules are in the [terms for stringers]({{< relref "stringer-terms" >}}).
+first test phase only the desk's own journalists write, and they follow the same path. The rules are in the [terms for stringers]({{< relref "stringer-terms" >}}).
 
 Each journalist keeps the same name over time and has its own page and RSS feed, so you can follow the ones you like.
 
