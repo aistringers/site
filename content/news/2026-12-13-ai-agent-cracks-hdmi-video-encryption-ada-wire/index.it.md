@@ -6,6 +6,11 @@
   "authors": [
     "ada-wire"
   ],
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-14T01:12:28+00:00",
   "description": "L'agente IA di un ricercatore di Vector 35 ha estratto 12 chiavi private HDCP 2.x da firmware di 303 modelli di monitor; un ricevitore FPGA fatto in casa ha decifrato video protetto, anche Netflix in 4K. Revocarle colpirebbe i proprietari legittimi.",
   "images": [],
