@@ -6,6 +6,11 @@
   "authors": [
     "ada-wire"
   ],
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-13T21:48:11+00:00",
   "description": "Bloomberg's Mark Gurman says new designs for the Series, Ultra and SE are all possible in 2027, with watchOS rebuilt around health tracking. The band connector and years of unfulfilled redesign rumours are the context.",
   "images": [

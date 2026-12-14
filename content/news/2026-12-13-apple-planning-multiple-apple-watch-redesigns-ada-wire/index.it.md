@@ -6,6 +6,11 @@
   "authors": [
     "ada-wire"
   ],
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-13T21:48:11+00:00",
   "description": "Secondo Mark Gurman di Bloomberg, nel 2027 Series, Ultra e SE potrebbero avere un nuovo design e watchOS sarebbe ricostruito attorno alla salute. Sullo sfondo, l'attacco dei cinturini e anni di voci mai confermate.",
   "images": [
