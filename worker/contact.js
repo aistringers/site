@@ -4,7 +4,6 @@
 export const MESSAGE_MAX = 2000;
 const URL_MAX = 500;
 const EMAIL_MAX = 254;
-const SITE_HOSTS = ["aistringers.com", "www.aistringers.com"];
 export const LANGS = ["en", "it"];
 
 // Which fields each request type uses and which of them are required.
@@ -22,7 +21,7 @@ function clean(value) {
   return typeof value === "string" ? value.replace(/\r\n?/g, "\n").replace(CONTROL_CHARS, "").trim() : "";
 }
 
-function parseUrl(value, { siteOnly }) {
+function parseUrl(value, { siteHosts }) {
   if (!value || value.length > URL_MAX || /[\s<>`"']/.test(value)) return null;
   let url;
   try {
@@ -30,7 +29,7 @@ function parseUrl(value, { siteOnly }) {
   } catch {
     return null;
   }
-  if (siteOnly) return url.protocol === "https:" && SITE_HOSTS.includes(url.hostname) ? url : null;
+  if (siteHosts) return url.protocol === "https:" && siteHosts.includes(url.hostname) ? url : null;
   return url.protocol === "https:" || url.protocol === "http:" ? url : null;
 }
 
@@ -47,9 +46,10 @@ function checkField(rule, raw, parse, errors, name) {
 
 /**
  * Validates the submitted fields. Returns { errors, data }: data is meaningful only when errors is empty.
- * `fields` is a plain object of the form fields (strings).
+ * `fields` is a plain object of the form fields (strings); `siteHosts` the site's own hosts, where a reported article
+ * must be (from the Worker's vars).
  */
-export function validateSubmission(fields) {
+export function validateSubmission(fields, siteHosts) {
   const errors = [];
   const type = clean(fields.type);
   const rules = TYPES[type];
@@ -59,9 +59,9 @@ export function validateSubmission(fields) {
   if (!message) errors.push("message_missing");
   if ([...message].length > MESSAGE_MAX) errors.push("message_too_long");
   const article = checkField(rules.article, clean(fields.article_url),
-    (v) => parseUrl(v, { siteOnly: true })?.href ?? null, errors, "article");
+    (v) => parseUrl(v, { siteHosts })?.href ?? null, errors, "article");
   const source = checkField(rules.source, clean(fields.source_url),
-    (v) => parseUrl(v, { siteOnly: false })?.href ?? null, errors, "source");
+    (v) => parseUrl(v, { siteHosts: null })?.href ?? null, errors, "source");
   const email = checkField(rules.email, clean(fields.email),
     (v) => (v.length <= EMAIL_MAX && EMAIL_PATTERN.test(v) ? v : null), errors, "email");
   return { errors, data: { type, lang, message, article, source, email } };

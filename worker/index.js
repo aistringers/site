@@ -1,13 +1,26 @@
-// Worker of aistringers.com: static files, plus the contact form.
+// Worker of the site: static files, plus the contact form. The site's hosts and the inbox repository come from the
+// Worker's vars (wrangler.jsonc, one section per environment: aistringers or the test twin aistringers-dev, picked at
+// deploy by the repository owner), with no default: a missing value stops the form.
 // Only the paths listed in wrangler.jsonc (assets.run_worker_first) reach this code; everything else is served
 // straight from the static files with the strict headers of static/_headers.
 
 import { buildIssue, isHoneypotFilled, LANGS, validateSubmission } from "./contact.js";
 
-const ORIGINS = ["https://aistringers.com", "https://www.aistringers.com"];
-const INBOX_REPO = "aistringers/inbox";
 const BODY_MAX_BYTES = 20000;
 const TURNSTILE_VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+function required(env, key) {
+  if (!env[key]) throw new Error(`${key} is not set`);
+  return env[key];
+}
+
+export function siteHosts(env) {
+  return required(env, "SITE_HOSTS").split(",").map((host) => host.trim());
+}
+
+function origins(env) {
+  return siteHosts(env).map((host) => `https://${host}`);
+}
 
 // Pages the visitor lands on after sending, per language.
 const RESULT_PAGES = {
@@ -54,7 +67,7 @@ function plain(status, text) {
 
 async function handleContact(request, env) {
   if (request.method !== "POST") return plain(405, "Method not allowed");
-  if (!ORIGINS.includes(request.headers.get("Origin"))) return plain(403, "Forbidden");
+  if (!origins(env).includes(request.headers.get("Origin"))) return plain(403, "Forbidden");
   if (Number(request.headers.get("Content-Length") || 0) > BODY_MAX_BYTES) return plain(413, "Too large");
   let form;
   try {
@@ -74,7 +87,7 @@ async function processSubmission(request, env, fields, lang) {
   const { success } = await env.CONTACT_LIMITER.limit({ key: ip });
   if (!success) return redirect(lang, "error");
   if (!(await passesTurnstile(env, fields["cf-turnstile-response"], ip))) return redirect(lang, "error");
-  const { errors, data } = validateSubmission(fields);
+  const { errors, data } = validateSubmission(fields, siteHosts(env));
   if (errors.length) return redirect(lang, "error");
   const created = await openIssue(env, buildIssue(data, new Date()));
   return redirect(lang, created ? "sent" : "error");
@@ -89,11 +102,11 @@ async function passesTurnstile(env, token, ip) {
   const response = await fetch(TURNSTILE_VERIFY, { method: "POST", body });
   if (!response.ok) return false;
   const outcome = await response.json();
-  return outcome.success === true && ORIGINS.includes(`https://${outcome.hostname}`);
+  return outcome.success === true && origins(env).includes(`https://${outcome.hostname}`);
 }
 
 async function openIssue(env, issue) {
-  const response = await fetch(`https://api.github.com/repos/${INBOX_REPO}/issues`, {
+  const response = await fetch(`https://api.github.com/repos/${required(env, "INBOX_REPO")}/issues`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.INBOX_TOKEN}`,

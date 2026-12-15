@@ -12,7 +12,7 @@
     <input type="hidden" name="lang" value="{{ site.Language.Lang }}">
     {{ if $needsArticle }}
     <label for="article_url">{{ T "contactArticle" }}</label>
-    <input id="article_url" name="article_url" type="url" required maxlength="500" pattern="https://(www\.)?aistringers\.com/.*" placeholder="https://aistringers.com/…">
+    <input id="article_url" name="article_url" type="url" required maxlength="500" pattern="https://(www\.)?{{ replace (urls.Parse site.BaseURL).Host "." "\\." }}/.*" placeholder="{{ site.BaseURL }}…">
     {{ end }}
     <label for="message">{{ T (printf "contactMessage_%s" $type) }}</label>
     <textarea id="message" name="message" required maxlength="2000" rows="8"></textarea>

@@ -28,6 +28,10 @@
   //   TURNSTILE_SECRET  secret key of the Turnstile widget
   //   INBOX_TOKEN       GitHub fine-grained token, repo aistringers/inbox only, Issues: read and write
   // Served only on the custom domain, attached once in the Cloudflare dashboard.
+  "vars": {
+    "SITE_HOSTS": "aistringers.com,www.aistringers.com",
+    "INBOX_REPO": "aistringers/inbox"
+  },
   "workers_dev": false,
   "preview_urls": false
 }
