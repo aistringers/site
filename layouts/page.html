@@ -22,6 +22,13 @@
   {{ end }}
   {{ .Content }}
   {{ if eq .Section "news" }}
+  {{ with .Params.commentary }}
+  <aside class="commentary">
+    <h2>{{ T "commentaryBy" (dict "name" $.Params.commentary_by) }}</h2>
+    <p>{{ . }}</p>
+    <p class="meta">{{ T "commentaryNote" }}</p>
+  </aside>
+  {{ end }}
   {{ with .Params.sources }}
   <h2>{{ T "sources" }}</h2>
   <ul class="sources">

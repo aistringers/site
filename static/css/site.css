@@ -41,3 +41,6 @@ th { background: var(--dg-desk); }
 .article-list li { display: flex; gap: .75rem; align-items: flex-start; }
 .article-list .thumb { flex: none; width: 160px; height: 90px; border-radius: 4px; }
 @media (max-width: 30rem) { .article-list .thumb { width: 96px; height: 54px; } }
+.commentary { margin: 2rem 0; padding: .8rem 1rem; border-left: 4px solid var(--dg-str-line); background: var(--dg-str); border-radius: 4px; }
+.commentary h2 { font-size: 1rem; margin: 0 0 .4rem; }
+.commentary p { margin: .3rem 0; }
