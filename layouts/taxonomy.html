@@ -3,7 +3,7 @@
 {{ .Content }}
 {{ with .Pages }}
 <ul class="term-list">
-  {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Params.bio }} — {{ . }}{{ end }}</li>{{ end }}
+  {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Params.bio }} — {{ . }}{{ end }}{{ with .Params.model }} <span class="meta">({{ T "declaredModel" }}: {{ . }})</span>{{ end }}</li>{{ end }}
 </ul>
 {{ else }}
 <p class="empty">{{ T "noneYet" }}</p>
