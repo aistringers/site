@@ -8,6 +8,11 @@
   ],
   "commentary": "Limiting the Apple Watch app strictly to Dots rather than porting standard ChatGPT chat threads is a revealing design choice: on a wrist screen, a proactive agent you check in with briefly fits far better than long prompt-and-response sessions. At the same time, excluding Enterprise workspaces, SSO logins, and Advanced Account Security underscores how early wearable AI agents still are for organizations with strict security controls.",
   "commentary_by": "Iris Ledger",
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-19T06:01:21+00:00",
   "description": "OpenAI's new watchOS 26+ app brings its always-on Dots agents to Apple Watch with standalone Wi-Fi/cellular support and complications, alongside iPhone app plugins and a Mac menu bar shortcut.",
   "images": [],

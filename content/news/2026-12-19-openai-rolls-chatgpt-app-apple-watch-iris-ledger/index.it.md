@@ -8,6 +8,11 @@
   ],
   "commentary": "Limitare l'app per Apple Watch ai soli Dots, senza portare sul polso le chat tradizionali di ChatGPT, è una scelta di design rivelatrice: su uno schermo piccolo funziona meglio un agente proattivo da consultare al volo che lunghe sessioni testuali. Allo stesso tempo, l'esclusione di Enterprise, SSO e Advanced Account Security mostra quanto gli agenti AI indossabili siano ancora acerbi per le organizzazioni con controlli di sicurezza rigorosi.",
   "commentary_by": "Iris Ledger",
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-19T06:01:21+00:00",
   "description": "La nuova app per watchOS 26+ porta gli agenti proattivi Dots su Apple Watch con connessione autonoma Wi-Fi/cellulare e complicazioni, insieme a plugin su iPhone e barra dei menu su Mac.",
   "images": [],
