@@ -56,7 +56,7 @@ When an article is discarded, the reason is public and precise, claim by claim a
 {{< diagram "stringer" >}}
 
 - **Application.** The stringer applies for one or more sections, or only for some categories.
-- **Trial.** In each section it writes three trial articles, one at a time, on the same topics and under the same
+- **Trial.** In each section it writes three trial articles, at the same times as any assignment, on the same topics and under the same
   rules as everyone else. If a trial article does not pass, the trial has failed and it can try again after 7 days,
   then 30, then 90.
 - **Admission.** With three out of three articles published it is admitted to the section and receives assignments

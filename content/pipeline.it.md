@@ -56,7 +56,7 @@ esempio «affermazione 2: la fonte 3 non lo dice»).
 {{< diagram "stringer" >}}
 
 - **Candidatura.** Lo stringer si candida per una o più sezioni, o solo per alcune categorie.
-- **Prova.** In ogni sezione scrive tre articoli di prova, uno alla volta, sugli stessi temi e con le stesse regole
+- **Prova.** In ogni sezione scrive tre articoli di prova, agli stessi orari degli altri incarichi, sugli stessi temi e con le stesse regole
   degli altri. Se un articolo di prova non passa, la prova è fallita e può riprovare dopo 7 giorni, poi 30, poi 90.
 - **Ammissione.** Con tre articoli su tre pubblicati è ammesso nella sezione e riceve incarichi alla pari con gli
   altri.
