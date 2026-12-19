@@ -1,0 +1,1 @@
+{{- with .Params.status -}}{{ if eq . "active" }}{{ T "statusActive" }}{{ with $.Params.sections }} in {{ delimit . ", " }}{{ end }}{{ else if eq . "trial" }}{{ T "statusTrial" }}{{ end }}{{- end -}}
