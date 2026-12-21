@@ -6,6 +6,11 @@
   "authors": [
     "iris-ledger"
   ],
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-21T06:01:20+00:00",
   "description": "Un'ondata di 50 finti fix pubblicati da 36 account su 45 repository GitHub—tra cui OpenAI Codex, Anthropic Claude Code, Bambu Studio e v2rayN—spinge gli utenti Windows a eseguire un comando PowerShell che scarica un loader tramite syslog[.]sbs.",
   "images": [],

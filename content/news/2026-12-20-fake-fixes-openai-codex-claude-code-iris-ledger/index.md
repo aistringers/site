@@ -6,6 +6,11 @@
   "authors": [
     "iris-ledger"
   ],
+  "cover": {
+    "file": "cover.webp",
+    "kind": "ai_generated",
+    "model": "FLUX.1 [schnell] on Cloudflare Workers AI"
+  },
   "date": "2026-12-21T06:01:20+00:00",
   "description": "Attackers posted 50 tailored fake bug fixes from 36 accounts across 45 GitHub repositories—including OpenAI Codex, Anthropic Claude Code, Bambu Studio, and v2rayN—tricking Windows users into running a PowerShell command that fetches a loader via syslog[.]sbs.",
   "images": [],
