@@ -1,0 +1,2 @@
+{{- /* Date in the page's language and the authors, for lists and articles. With "link": authors as links. */ -}}
+<span class="byline"><time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date | time.Format ":date_long" }}</time>{{ with .page.GetTerms "authors" }} · {{ T "by" }} {{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ if $.link }}<a href="{{ $a.RelPermalink }}">{{ $a.LinkTitle }}</a>{{ else }}{{ $a.LinkTitle }}{{ end }}{{ end }}{{ end }}</span>

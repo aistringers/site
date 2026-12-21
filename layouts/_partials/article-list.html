@@ -1,14 +1,20 @@
-{{ with . }}
-<ul class="article-list">
-  {{ range . }}
-  <li>
-    {{ with partial "picture.html" . }}{{ with .Fill "320x180 Center webp" }}
-    <img class="thumb" src="{{ .RelPermalink }}" width="160" height="90" alt="" loading="lazy">
-    {{ end }}{{ end }}
-    <div>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <span class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · {{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ $a.LinkTitle }}{{ end }}{{ end }}</span>
-    </div>
+{{- /* Articles as cards; with "lead" the first one opens the list large, with its summary (home page). */ -}}
+{{ $pages := . }}{{ $lead := false }}
+{{ if reflect.IsMap . }}{{ $pages = .pages }}{{ $lead = .lead }}{{ end }}
+{{ with $pages }}
+<ul class="article-list{{ if $lead }} with-lead{{ end }}">
+  {{ range $i, $p := . }}{{ $big := and $lead (eq $i 0) }}
+  <li class="card{{ if $big }} lead{{ end }}">
+    <a class="card-link" href="{{ .RelPermalink }}">
+      {{ with partial "picture.html" . }}{{ with .Fill (cond $big "960x540 Center webp q82" "480x270 Center webp q80") }}
+      <img class="thumb" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="{{ cond $big "eager" "lazy" }}">
+      {{ end }}{{ end }}
+      <span class="card-body">
+        <span class="card-title">{{ .Title }}</span>
+        {{ with .Description }}<span class="card-summary">{{ . }}</span>{{ end }}
+        <span class="meta">{{ partial "byline.html" (dict "page" .) }}</span>
+      </span>
+    </a>
   </li>
   {{ end }}
 </ul>

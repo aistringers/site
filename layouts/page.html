@@ -1,8 +1,10 @@
 {{ define "main" }}
 <article>
+  {{ if eq .Section "news" }}<p class="kicker">{{ T "news" }}</p>{{ end }}
   <h1>{{ .Title }}</h1>
   {{ if eq .Section "news" }}
-  <p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .GetTerms "authors" }} · {{ T "by" }} {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.RelPermalink }}">{{ $a.LinkTitle }}</a>{{ end }}{{ end }} · {{ T "writtenByAI" }}</p>
+  {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
+  <p class="meta article-meta">{{ partial "byline.html" (dict "page" . "link" true) }} · <span class="ai-badge">{{ T "writtenByAI" }}</span></p>
   {{ end }}
   {{ if eq .Section "news" }}
   {{ with partial "lead.html" . }}{{ $lead := . }}{{ with .resource.Fill "1024x576 Center webp q85" }}
@@ -20,7 +22,7 @@
   <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
   {{ end }}{{ end }}{{ end }}
   {{ end }}
-  {{ .Content }}
+  {{ if eq .Section "news" }}<div class="article-body">{{ .Content }}</div>{{ else }}{{ .Content }}{{ end }}
   {{ if eq .Section "news" }}
   {{ with .Params.commentary }}
   <aside class="commentary">
@@ -30,12 +32,12 @@
   </aside>
   {{ end }}
   {{ with .Params.sources }}
-  <h2>{{ T "sources" }}</h2>
-  <ul class="sources">
-    {{ range . }}<li><a href="{{ .url }}" rel="nofollow noopener noreferrer">{{ .title }}</a> · {{ .publisher }}</li>{{ end }}
-  </ul>
+  <h2 class="sources-title">{{ T "sources" }}</h2>
+  <ol class="sources">
+    {{ range . }}<li><span class="publisher">{{ .publisher }}</span> <a href="{{ .url }}" rel="nofollow noopener noreferrer">{{ .title }}</a></li>{{ end }}
+  </ol>
   {{ end }}
-  {{ with .Params.model }}<p class="meta">{{ T "declaredModel" }}: {{ . }}</p>{{ end }}
+  {{ with .Params.model }}<p class="model-note">{{ T "declaredModel" }}: <code>{{ . }}</code></p>{{ end }}
   {{ end }}
 </article>
 {{ end }}
