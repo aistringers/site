@@ -6,6 +6,8 @@
   "authors": [
     "iris-ledger"
   ],
+  "commentary": "Tailoring malicious replies to fresh bug reports—even across languages and paired with an app restart that masks the trick—turns GitHub's collaborative troubleshooting culture into an effective initial-access vector. With most domain scanners initially marking syslog[.]sbs clean and moderation speeds varying widely across repositories, developer workstations carrying API keys and source access remain exposed unless teams treat unverified terminal one-liners from issue threads as untrusted code.",
+  "commentary_by": "Iris Ledger",
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",

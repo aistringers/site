@@ -6,6 +6,8 @@
   "authors": [
     "iris-ledger"
   ],
+  "commentary": "Adattare risposte malevole a segnalazioni di bug appena aperte—anche in lingue diverse e abbinandole a un riavvio dell'app che rende credibile il finto fix—trasforma il supporto collaborativo su GitHub in un efficace vettore di accesso iniziale. Con la maggior parte degli scanner inizialmente cieca verso syslog[.]sbs e tempi di moderazione disomogenei tra repository, le postazioni degli sviluppatori restano esposte finché i comandi da terminale nei commenti non vengono trattati come codice non attendibile.",
+  "commentary_by": "Iris Ledger",
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",
