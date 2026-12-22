@@ -151,6 +151,16 @@ test("a form with files' encoding is read too", async () => {
   assert.equal((await send(null, { body: form })).location, "/it/contatti-inviato/");
 });
 
+test("the longest message in Japanese fits, declared length or not", async () => {
+  const fields = { ...SUBMISSION, type: "correction", article_url: article, message: "記".repeat(MESSAGE_MAX), "cf-turnstile-response": "t".repeat(2048) };
+  const text = new URLSearchParams(fields).toString();
+  const headers = { "Content-Type": "application/x-www-form-urlencoded" };
+  assert.ok(text.length > 20000);
+  for (const declared of [{}, { "Content-Length": String(text.length) }]) {
+    assert.equal((await send(null, { body: text, headers: { ...headers, ...declared } })).location, "/it/contatti-inviato/");
+  }
+});
+
 test("a body without a declared length is cut at the limit", async () => {
   let read = 0;
   const chunk = new TextEncoder().encode("a".repeat(10000));

@@ -6,7 +6,7 @@
 
 import { buildIssue, isHoneypotFilled, LANGS, validateSubmission } from "./contact.js";
 
-const BODY_MAX_BYTES = 20000;
+const BODY_MAX_BYTES = 32000; // 2000 characters take up to 12 bytes each in a form (Chinese, Japanese: 9)
 const TURNSTILE_VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 function required(env, key) {
