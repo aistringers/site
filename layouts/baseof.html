@@ -26,8 +26,12 @@
   {{- with .OutputFormats.Get "rss" }}
   <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{- end }}
-  <script src="{{ "js/theme.js" | relURL }}"></script>
-  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  {{- /* The name changes with the content: with a fixed one, just after a deploy a new page came with the old style or script
+         still in Cloudflare's cache (2026-12-22, the theme button was empty for a minute). */}}
+  {{- $script := resources.Get "js/theme.js" | fingerprint }}
+  {{- $style := resources.Get "css/site.css" | fingerprint }}
+  <script src="{{ $script.RelPermalink }}"></script>
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 </head>
 <body>
   {{ partial "header.html" . }}
