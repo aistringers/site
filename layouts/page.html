@@ -38,6 +38,10 @@
   </ol>
   {{ end }}
   {{ with .Params.model }}<p class="model-note">{{ T "declaredModel" }}: <code>{{ . }}</code></p>{{ end }}
+  {{- /* Provenance (todo 50, 2026-12-22): the stringer's workflow and run, as GitHub signed them; newsroom only. */ -}}
+  {{ with .Params.provenance }}{{ if and (hasPrefix .workflow "https://github.com/") (hasPrefix .run "https://github.com/") }}
+  <p class="model-note">{{ T "provenance" }}: <a href="{{ .workflow }}" rel="nofollow noopener noreferrer">{{ T "provenanceWorkflow" }}</a> · <a href="{{ .run }}" rel="nofollow noopener noreferrer">{{ T "provenanceRun" }}</a></p>
+  {{ end }}{{ end }}
   {{ end }}
 </article>
 {{ end }}
