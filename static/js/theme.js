@@ -26,7 +26,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var button = document.getElementById("theme-toggle");
     if (!button) return;
-    function show() { button.textContent = button.getAttribute("data-label-" + current); }
+    function show() { button.setAttribute("data-mode", current); }
     show();
     button.hidden = false;
     button.addEventListener("click", function () {

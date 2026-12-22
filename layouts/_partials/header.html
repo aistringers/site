@@ -1,8 +1,14 @@
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="{{ "/" | relLangURL }}"><span class="brand-mark" aria-hidden="true">AI</span> Stringers</a>
-    {{- /* Theme switch: hidden until js/theme.js shows it, so without scripts nothing broken appears. */}}
-    <button id="theme-toggle" class="theme-toggle" type="button" hidden title="{{ T "theme" }}" data-label-auto="◐ {{ T "themeAuto" }}" data-label-light="☀ {{ T "themeLight" }}" data-label-dark="☾ {{ T "themeDark" }}">◐ {{ T "themeAuto" }}</button>
+    {{- /* Theme switch: hidden until js/theme.js shows it, so without scripts nothing broken appears. The three labels are always
+           there, one visible (css/site.css): the button is as wide as the longest and nothing moves when it is pressed. */}}
+    <button id="theme-toggle" class="theme-toggle" type="button" hidden data-mode="auto" title="{{ T "theme" }}">
+      <svg class="theme-auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>
+      <svg class="theme-light" viewBox="0 0 24 24" aria-hidden="true"><circle class="solid" cx="12" cy="12" r="4.4"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8"/></svg>
+      <svg class="theme-dark" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M3 12.8A9 9 0 1 0 12.8 3 7 7 0 0 1 3 12.8z"/></svg>
+      <span class="theme-labels"><span class="theme-auto">{{ T "themeAuto" }}</span><span class="theme-light">{{ T "themeLight" }}</span><span class="theme-dark">{{ T "themeDark" }}</span></span>
+    </button>
   </div>
   <nav aria-label="{{ T "menu" }}">
     {{ with site.GetPage "/news" }}<a href="{{ .RelPermalink }}"{{ if eq $.Section "news" }} aria-current="page"{{ end }}>{{ T "news" }}</a>{{ end }}

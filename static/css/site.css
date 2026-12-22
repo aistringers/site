@@ -34,10 +34,22 @@ code { font-size: .9em; }
   border-bottom: 2px solid transparent; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
 .site-header nav a.lang { margin-left: auto; }
-/* Its edge is the colour of the menu, not of the lines: in the dark theme those are almost the background's. */
-.theme-toggle { font: inherit; font-size: .9rem; line-height: 1.5; word-spacing: .2em; color: var(--fg); background: var(--card);
-  border: 1px solid var(--muted); border-radius: 999px; padding: .15rem .75rem; cursor: pointer; white-space: nowrap; }
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+/* Theme button. One icon and one label show, by data-mode (js/theme.js); the labels share one cell, so the width never changes.
+   The moon turns its round side to the label: the other way round it looked cut off by it. */
+.theme-toggle { display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .85rem; line-height: 1.5;
+  color: var(--muted); background: none; border: 1px solid var(--muted); border-radius: 999px; padding: .15rem .75rem .15rem .65rem;
+  cursor: pointer; white-space: nowrap; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--fg); border-color: var(--fg); }
+.theme-toggle svg { display: none; flex: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle svg .solid { fill: currentColor; }
+.theme-labels { display: grid; text-align: left; }
+.theme-labels span { grid-area: 1 / 1; visibility: hidden; }
+.theme-toggle[data-mode="auto"] svg.theme-auto, .theme-toggle[data-mode="light"] svg.theme-light,
+.theme-toggle[data-mode="dark"] svg.theme-dark { display: block; }
+.theme-toggle[data-mode="auto"] span.theme-auto, .theme-toggle[data-mode="light"] span.theme-light,
+.theme-toggle[data-mode="dark"] span.theme-dark { visibility: visible; }
 
 .intro { color: var(--muted); font-size: 1rem; }
 .section-title { font-family: var(--sans); font-size: .8rem; font-weight: 700; text-transform: uppercase;
