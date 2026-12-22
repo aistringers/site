@@ -6,11 +6,12 @@
   {{ range $i, $p := . }}{{ $big := and $lead (eq $i 0) }}
   <li class="card{{ if $big }} lead{{ end }}">
     <a class="card-link" href="{{ .RelPermalink }}">
-      {{ with partial "picture.html" . }}{{ with .Fill (cond $big "960x540 Center webp q82" "480x270 Center webp q80") }}
+      {{ if not .Params.withdrawn }}{{ with partial "picture.html" . }}{{ with .Fill (cond $big "960x540 Center webp q82" "480x270 Center webp q80") }}
       <img class="thumb" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="{{ cond $big "eager" "lazy" }}">
-      {{ end }}{{ end }}
+      {{ end }}{{ end }}{{ end }}
       <span class="card-body">
-        <span class="card-title">{{ .Title }}</span>
+        <span class="card-title">{{ partial "title.html" . }}</span>
+        {{ if .Params.withdrawn }}<span class="tag-withdrawn">{{ T "withdrawnTag" }}</span>{{ else if .Params.corrections }}<span class="tag-corrected">{{ T "correctedTag" }}</span>{{ end }}
         {{ with .Description }}<span class="card-summary">{{ . }}</span>{{ end }}
         <span class="meta">{{ partial "byline.html" (dict "page" .) }}</span>
       </span>

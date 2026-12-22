@@ -1,12 +1,21 @@
 {{ define "main" }}
 <article>
   {{ if eq .Section "news" }}<p class="kicker">{{ T "news" }}</p>{{ end }}
-  <h1>{{ .Title }}</h1>
+  {{- /* A withdrawn article (newsroom, corrections.py): the page stays with a notice in place of the text. */ -}}
+  {{ $withdrawn := and (eq .Section "news") .Params.withdrawn }}
+  <h1>{{ partial "title.html" . }}</h1>
+  {{ with $withdrawn }}
+  <aside class="withdrawn">
+    <h2>{{ T "withdrawnTitle" }}</h2>
+    <p>{{ T (printf "withdrawn_%s" .kind) | default (T "withdrawn_wrong") }}</p>
+    <p class="meta"><time datetime="{{ (time.AsTime .date).Format "2006-01-02" }}">{{ .date | time.AsTime | time.Format ":date_long" }}</time></p>
+  </aside>
+  {{ end }}
   {{ if eq .Section "news" }}
   {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
   <p class="meta article-meta">{{ partial "byline.html" (dict "page" . "link" true) }} · <span class="ai-badge">{{ T "writtenByAI" }}</span></p>
   {{ end }}
-  {{ if eq .Section "news" }}
+  {{ if and (eq .Section "news") (not $withdrawn) }}
   {{ with partial "lead.html" . }}{{ $lead := . }}{{ with .resource.Fill "1024x576 Center webp q85" }}
   <figure class="article-image">
     <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $lead.alt }}">
@@ -24,6 +33,15 @@
   {{ end }}
   {{ if eq .Section "news" }}<div class="article-body">{{ .Content }}</div>{{ else }}{{ .Content }}{{ end }}
   {{ if eq .Section "news" }}
+  {{ with .Params.corrections }}
+  <aside class="corrections">
+    <h2>{{ T "correctionsTitle" }}</h2>
+    <ul>
+      {{ range . }}<li><time datetime="{{ (time.AsTime .date).Format "2006-01-02" }}">{{ .date | time.AsTime | time.Format ":date_long" }}</time>: {{ T (printf "corrected_%s" .kind) | default (T "corrected_other") }}</li>{{ end }}
+    </ul>
+    <p class="meta">{{ T "correctionsNote" }}</p>
+  </aside>
+  {{ end }}
   {{ with .Params.commentary }}
   <aside class="commentary">
     <h2>{{ T "commentaryBy" (dict "name" $.Params.commentary_by) }}</h2>

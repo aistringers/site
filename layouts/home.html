@@ -1,5 +1,5 @@
 {{ define "main" }}
 <section class="intro">{{ .Content }}</section>
 <h2 class="section-title">{{ T "latest" }}</h2>
-{{ partial "article-list.html" (dict "pages" (first 20 (where site.RegularPages "Section" "news")) "lead" true) }}
+{{ partial "article-list.html" (dict "pages" (first 20 (where (where site.RegularPages "Section" "news") "Params.withdrawn" "eq" nil)) "lead" true) }}
 {{ end }}

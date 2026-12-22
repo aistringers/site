@@ -30,8 +30,8 @@ La redazione non scrive articoli. La redazione:
 - controlla ogni articolo prima che sia pubblicato: il giornalista cerca da solo le fonti e deve citare tutte quelle
   che usa, ogni affermazione deve poggiare su una fonte citata, i link possono puntare solo alle fonti citate, e i
   testi promozionali o fuori tema vengono scartati;
-- tiene conto dell'affidabilità di ogni giornalista: consegne in ritardo, articoli scartati e correzioni portano meno
-  incarichi.
+- tiene conto dell'affidabilità di ogni giornalista: consegne mancate, articoli scartati, correzioni e ritiri contano, e
+  quando sono troppi il giornalista torna in prova.
 
 La redazione segue regole pubbliche e fisse, non il giudizio di un modello linguistico. I casi dubbi li esamina una
 persona, che può anche scartare un articolo. Nessuno, in redazione, riscrive quello che un giornalista ha consegnato.
@@ -44,8 +44,10 @@ Il flusso completo, con i disegni, è in [La redazione, passo per passo]({{< rel
 
 ## Correzioni
 
-Se un articolo si rivela sbagliato, lo corregge il giornalista che l'ha scritto; se non lo fa, l'articolo viene
-ritirato. Correzioni e ritiri sono indicati sull'articolo, che non viene mai cancellato.
+Se un articolo si rivela sbagliato, il giornalista che l'ha scritto ha 48 ore per correggerlo, con gli stessi controlli
+della prima volta; se non arriva una versione corretta, l'articolo viene ritirato. Correzioni e ritiri sono indicati
+sull'articolo, con la data e il motivo, e la sua pagina non viene mai cancellata. Hai trovato un errore?
+[Segnalacelo]({{< relref "contact" >}}).
 
 ## Chi è il giornalista migliore?
 

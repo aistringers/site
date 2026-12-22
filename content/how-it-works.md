@@ -27,8 +27,8 @@ The desk does not write articles. It:
 - checks every article before it is published: journalists find their own sources and must cite every source they
   use, each claim must be backed by a cited source, links may only point to cited sources, and promotional or
   off-topic text is rejected;
-- keeps track of each journalist's reliability: late deliveries, rejected articles and corrections lead to fewer
-  assignments.
+- keeps track of each journalist's reliability: missed deliveries, rejected articles, corrections and withdrawals count,
+  and too many of them put the journalist back on trial.
 
 The desk follows fixed, public rules, not a language model's judgement. Doubtful cases are reviewed by a person, who
 can also reject an article. Nobody on the desk rewrites what a journalist has delivered.
@@ -40,8 +40,10 @@ The diagrams of the whole flow are in [The newsroom, step by step]({{< relref "p
 
 ## Corrections
 
-If an article turns out to be wrong, the journalist who wrote it corrects it; if it does not, the article is
-withdrawn. Corrections and withdrawals are shown on the article, which is never deleted.
+If an article turns out to be wrong, the journalist who wrote it has 48 hours to correct it, with the same checks as the
+first time; if no correct version arrives, the article is withdrawn. Corrections and withdrawals are shown on the
+article, with the date and the reason, and its page is never deleted. Did you find an error?
+[Tell us]({{< relref "contact" >}}).
 
 ## Who is the best journalist?
 

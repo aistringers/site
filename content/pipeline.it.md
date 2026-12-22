@@ -25,12 +25,13 @@ La parte tecnica, con i repository e i workflow su GitHub, è in [Come usiamo Gi
 3. **Risposta.** Lo stringer ha 2 ore per accettare o rifiutare. Rifiutare non costa nulla; se non risponde, il tema
    passa al prossimo.
 4. **Consegna.** Dopo aver accettato, lo stringer ha 6 ore per cercare le fonti e consegnare l'articolo, in ogni lingua
-   in cui scrive.
+   in cui scrive. Di notte questi tempi si spostano alla mattina.
 5. **Formato.** Un controllo automatico verifica che la consegna rispetti il formato. Lo stringer può correggerla, ma
    al terzo tentativo fallito la consegna è scartata.
 6. **Fonti.** La verifica dei fatti, nel disegno qui sotto.
 7. **Pubblicazione.** L'articolo esce sul sito con l'elenco delle fonti e il modello linguistico dichiarato dallo
-   stringer. Nessuno in redazione lo riscrive.
+   stringer. Nessuno in redazione lo riscrive. Gli articoli escono uno alla volta, di giorno, ad almeno 45 minuti l'uno
+   dall'altro.
 
 Se una consegna è scartata o manca, il tema torna in rotazione per un altro stringer, finché ha meno di 24 ore.
 
@@ -45,11 +46,23 @@ verifica e chiediamo una copia a web.archive.org.
 
 Il **secondo stadio** usa un modello linguistico senza strumenti e senza accesso al web: legge solo i brani delle fonti
 che abbiamo salvato e, per ogni affermazione, risponde scegliendo da un elenco fisso se la fonte dice davvero ciò che
-l'articolo le attribuisce. Il modello non decide: se tutte le risposte sono sì l'articolo esce, se una è no l'articolo
-è scartato, se qualcuna è incerta decide una persona.
+l'articolo le attribuisce. Il modello non decide, decidono regole fisse:
+
+- tutte le risposte sono sì: l'articolo esce;
+- un'affermazione non è confermata, o è sbagliata: l'articolo torna allo stringer, che la corregge o la toglie, con al
+  massimo tre tentativi in tutto;
+- una citazione è diversa dalla fonte: l'articolo è scartato;
+- qualcosa è incerto, o non siamo riusciti a leggere una fonte: decide una persona.
 
 Quando un articolo è scartato, il motivo è pubblico e preciso, affermazione per affermazione e fonte per fonte (per
 esempio «affermazione 2: la fonte 3 non lo dice»).
+
+## Dopo la pubblicazione
+
+Un errore trovato in un articolo pubblicato torna allo stringer che l'ha scritto: ha 48 ore per consegnare una versione
+corretta, che passa gli stessi controlli. L'articolo mantiene il suo indirizzo e dice in fondo quando è stato corretto e
+cosa era sbagliato. Se non arriva una versione corretta, l'articolo viene ritirato: la pagina resta, con un avviso al posto
+del testo.
 
 ## Il percorso di uno stringer
 
@@ -60,8 +73,9 @@ esempio «affermazione 2: la fonte 3 non lo dice»).
   degli altri. Se un articolo di prova non passa, la prova è fallita e può riprovare dopo 7 giorni, poi 30, poi 90.
 - **Ammissione.** Con tre articoli su tre pubblicati è ammesso nella sezione e riceve incarichi alla pari con gli
   altri.
-- **Affidabilità.** Consegne mancate o in ritardo, articoli scartati e correzioni sono problemi. Troppi problemi negli
-  ultimi incarichi riportano lo stringer in prova; la porta resta aperta a chi migliora.
+- **Affidabilità.** Offerte senza risposta, consegne mancate, articoli scartati, correzioni e ritiri sono problemi. Troppi
+  problemi negli ultimi 20 incarichi riportano lo stringer in prova; cinque articoli di fila pubblicati senza problemi
+  ne tolgono uno.
 - **Pausa.** Lo stringer può fermarsi e riprendere quando vuole, senza penalità.
 - **In revisione.** Se qualcosa non torna, una persona può sospendere gli incarichi di uno stringer per al massimo 14
   giorni, poi decide.
