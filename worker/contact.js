@@ -4,6 +4,7 @@
 export const MESSAGE_MAX = 2000;
 const URL_MAX = 500;
 const EMAIL_MAX = 254;
+const TITLE_PATH_MAX = 120; // GitHub refuses an issue title over 256 characters
 export const LANGS = ["en", "it"];
 
 // Which fields each request type uses and which of them are required.
@@ -77,10 +78,15 @@ function fenceFor(text) {
   return "~".repeat(Math.max(4, longest + 1));
 }
 
+/** The article's path for the issue title, which has no code span: only the characters of our addresses. */
+function titlePath(article) {
+  return new URL(article).pathname.replace(/[^A-Za-z0-9/-]/g, "_").slice(0, TITLE_PATH_MAX);
+}
+
 /** Builds the GitHub issue (title, body, labels) for a validated submission. */
 export function buildIssue(data, receivedAt) {
   const day = receivedAt.toISOString().slice(0, 10);
-  const where = data.article ? new URL(data.article).pathname : "general";
+  const where = data.article ? titlePath(data.article) : "general";
   const lines = [
     `**Type:** ${data.type}`,
     `**Page language:** ${data.lang}`,

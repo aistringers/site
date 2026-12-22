@@ -71,7 +71,9 @@ async function handleContact(request, env) {
   if (Number(request.headers.get("Content-Length") || 0) > BODY_MAX_BYTES) return plain(413, "Too large");
   let form;
   try {
-    form = await request.formData();
+    const body = await limitedBody(request);
+    if (body === null) return plain(413, "Too large");
+    form = await new Response(body, { headers: { "Content-Type": request.headers.get("Content-Type") || "" } }).formData();
   } catch {
     return plain(400, "Bad request");
   }
@@ -79,6 +81,18 @@ async function handleContact(request, env) {
   const lang = LANGS.includes(fields.lang) ? fields.lang : "en";
   if (isHoneypotFilled(fields)) return redirect(lang, "sent");
   return processSubmission(request, env, fields, lang);
+}
+
+/** The body, or null as soon as it passes the limit: a request sent in chunks does not declare its length. */
+async function limitedBody(request) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request.body || []) {
+    size += chunk.byteLength;
+    if (size > BODY_MAX_BYTES) return null;
+    chunks.push(chunk);
+  }
+  return new Blob(chunks);
 }
 
 async function processSubmission(request, env, fields, lang) {
@@ -99,10 +113,16 @@ async function passesTurnstile(env, token, ip) {
   body.append("secret", env.TURNSTILE_SECRET);
   body.append("response", token);
   body.append("remoteip", ip);
-  const response = await fetch(TURNSTILE_VERIFY, { method: "POST", body });
-  if (!response.ok) return false;
-  const outcome = await response.json();
-  return outcome.success === true && origins(env).includes(`https://${outcome.hostname}`);
+  let outcome;
+  try {
+    const response = await fetch(TURNSTILE_VERIFY, { method: "POST", body });
+    if (!response.ok) return false;
+    outcome = await response.json();
+  } catch (error) {
+    console.error(`anti-bot check not reached: ${error.name}`);
+    return false;
+  }
+  return outcome?.success === true && origins(env).includes(`https://${outcome.hostname}`);
 }
 
 async function openIssue(env, issue) {
@@ -116,7 +136,7 @@ async function openIssue(env, issue) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(issue),
-  });
+  }).catch((error) => ({ ok: false, status: error.name }));
   // Only the status is logged: the message and the email address stay out of the logs.
   if (!response.ok) console.error(`inbox issue not created: HTTP ${response.status}`);
   return response.ok;

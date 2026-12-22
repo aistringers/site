@@ -1,5 +1,6 @@
 // Tests of the contact form logic. Run with: node worker/contact.test.js (no dependencies).
 import assert from "node:assert/strict";
+import worker from "./index.js";
 import { buildIssue, isHoneypotFilled, MESSAGE_MAX, validateSubmission } from "./contact.js";
 
 const cases = [];
@@ -100,10 +101,85 @@ test("article on another environment's site is refused", () => {
   assert.deepEqual(validateSubmission({ type: "correction", article_url: "https://dev.aistringers.com/news/a/", message: "x" }, twin).errors, []);
 });
 
+test("the issue title keeps only the plain characters of the article's path", () => {
+  const url = `https://aistringers.com/news/@someone:x.example/${"a".repeat(400)}/`;
+  const { data } = validateSubmission({ type: "correction", article_url: url, message: "x" }, HOSTS);
+  const { title } = buildIssue(data, new Date("2026-12-09T10:00:00Z"));
+  assert.ok(title.startsWith("correction · /news/_someone_x_example/aaa"), title);
+  assert.ok(title.length < 256);
+});
+
+// The Worker itself, with the anti-bot check and GitHub replaced.
+const ENV = {
+  SITE_HOSTS: HOSTS.join(","), INBOX_REPO: "aistringers/inbox", TURNSTILE_SECRET: "s", INBOX_TOKEN: "t",
+  CONTACT_LIMITER: { limit: async () => ({ success: true }) },
+};
+const PASSED = () => Response.json({ success: true, hostname: "aistringers.com" });
+const CREATED = () => new Response("{}", { status: 201 });
+
+async function send(fields, { turnstile = PASSED, github = CREATED, body, headers = {} } = {}) {
+  const [realFetch, realError] = [globalThis.fetch, console.error];
+  const [asked, logged] = [[], []];
+  globalThis.fetch = async (url) => {
+    asked.push(new URL(url).hostname);
+    return new URL(url).hostname === "api.github.com" ? github() : turnstile();
+  };
+  console.error = (line) => logged.push(line);
+  try {
+    const request = new Request("https://aistringers.com/api/contact", {
+      method: "POST", body: body || new URLSearchParams(fields), duplex: "half",
+      headers: { Origin: "https://aistringers.com", ...headers },
+    });
+    const response = await worker.fetch(request, ENV);
+    return { status: response.status, location: response.headers.get("Location"), asked, logged: logged.join("\n") };
+  } finally {
+    [globalThis.fetch, console.error] = [realFetch, realError];
+  }
+}
+
+const SUBMISSION = { type: "other", lang: "it", message: "Hello", email: "me@example.org", "cf-turnstile-response": "token" };
+
+test("a submission becomes an issue", async () => {
+  const { status, location, asked } = await send(SUBMISSION);
+  assert.deepEqual([status, location], [303, "/it/contatti-inviato/"]);
+  assert.deepEqual(asked, ["challenges.cloudflare.com", "api.github.com"]);
+});
+
+test("a form with files' encoding is read too", async () => {
+  const form = new FormData();
+  for (const [name, value] of Object.entries(SUBMISSION)) form.append(name, value);
+  assert.equal((await send(null, { body: form })).location, "/it/contatti-inviato/");
+});
+
+test("a body without a declared length is cut at the limit", async () => {
+  let read = 0;
+  const chunk = new TextEncoder().encode("a".repeat(10000));
+  const body = new ReadableStream({
+    pull(controller) {
+      read += 1;
+      if (read > 50) controller.close();
+      else controller.enqueue(chunk);
+    },
+  });
+  const { status, asked } = await send(null, { body, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  assert.deepEqual([status, asked], [413, []]);
+  assert.ok(read < 10, `${read} chunks read`);
+});
+
+test("when the anti-bot check or GitHub does not answer the visitor lands on the page that says so", async () => {
+  const down = () => { throw new TypeError("network"); };
+  const page = () => new Response("<html>", { status: 200 });
+  for (const answers of [{ turnstile: down }, { turnstile: page }, { turnstile: () => Response.json(null) }, { github: down }]) {
+    const { status, location, logged } = await send(SUBMISSION, answers);
+    assert.deepEqual([status, location], [303, "/it/contatti-non-inviato/"]);
+    assert.ok(!logged.includes("Hello") && !logged.includes("me@example.org"));
+  }
+});
+
 let failed = 0;
 for (const [name, fn] of cases) {
   try {
-    fn();
+    await fn();
     console.log(`ok   ${name}`);
   } catch (error) {
     failed += 1;
