@@ -1,0 +1,12 @@
+{{- /* A stringer's status and declared model, on a line of their own. Called with (dict "page" . "label" true|false): with the
+       label the words "Declared model" show, without it they are read out and shown as a tooltip only. The dot is not the only
+       sign of the status: the words are always there. */ -}}
+{{- $page := .page }}{{ $status := partial "stringer-status.html" $page }}
+{{- if or $status $page.Params.model -}}
+<p class="stringer-line">
+  {{- with $status }}<span class="state state-{{ $page.Params.status }}">{{ . }}</span>{{ end }}
+  {{- with $page.Params.model }}<span class="model" title="{{ T "declaredModel" }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg>
+    <span{{ if not $.label }} class="visually-hidden"{{ end }}>{{ T "declaredModel" }}:</span> <code>{{ . }}</code></span>{{ end -}}
+</p>
+{{- end -}}

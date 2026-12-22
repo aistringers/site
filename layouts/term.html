@@ -1,7 +1,7 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
 {{ with .Params.bio }}<p class="bio">{{ . }}</p>{{ end }}
-{{ with .Params.model }}<p class="meta">{{ with partial "stringer-status.html" $ }}{{ . }} · {{ end }}{{ T "declaredModel" }}: {{ . }}</p>{{ end }}
+{{ partial "stringer-line.html" (dict "page" . "label" true) }}
 {{ .Content }}
 {{ with .OutputFormats.Get "rss" }}<p><a href="{{ .RelPermalink }}">{{ T "rssFeed" }}</a></p>{{ end }}
 {{ partial "article-list.html" .Pages }}

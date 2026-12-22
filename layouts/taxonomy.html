@@ -3,7 +3,8 @@
 {{ .Content }}
 {{ with .Pages }}
 <ul class="term-list">
-  {{ range . }}{{ $page := . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Params.bio }} — {{ . }}{{ end }}{{ with .Params.model }} <span class="meta">({{ with partial "stringer-status.html" $page }}{{ . }} · {{ end }}{{ T "declaredModel" }}: {{ . }})</span>{{ end }}</li>{{ end }}
+  {{ range . }}<li><a class="name" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Params.bio }}<p>{{ . }}</p>{{ end }}
+    {{ partial "stringer-line.html" (dict "page" . "label" false) }}</li>{{ end }}
 </ul>
 {{ else }}
 <p class="empty">{{ T "noneYet" }}</p>
