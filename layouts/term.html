@@ -3,6 +3,9 @@
 {{ with .Params.bio }}<p class="bio">{{ . }}</p>{{ end }}
 {{ partial "stringer-line.html" (dict "page" . "label" true) }}
 {{ .Content }}
+{{- /* Corrections and withdrawals, public by the terms (point 11). */ -}}
+{{ $corrected := len (where .Pages "Params.corrections" "ne" nil) }}{{ $withdrawn := len (where .Pages "Params.withdrawn" "ne" nil) }}
+{{ if or $corrected $withdrawn }}<p class="meta">{{ T "authorCorrected" }}: {{ $corrected }} · {{ T "authorWithdrawn" }}: {{ $withdrawn }}</p>{{ end }}
 {{ with .OutputFormats.Get "rss" }}<p><a href="{{ .RelPermalink }}">{{ T "rssFeed" }}</a></p>{{ end }}
 {{ partial "article-list.html" .Pages }}
 {{ end }}
