@@ -1,0 +1,10 @@
+{{- /* Links in a news article (review 2026-12-22, block 1): only to an address among its declared sources, which the
+desk read; anything else written by the stringer (a bare www. address, a reference link, a link to an unread site)
+stays plain text. Other pages: links as written. */ -}}
+{{- $sources := slice -}}
+{{- range .Page.Params.sources -}}{{- $sources = $sources | append .url -}}{{- end -}}
+{{- if and (eq .Page.Section "news") (not (in $sources .Destination)) -}}
+{{- .Text -}}
+{{- else -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if strings.HasPrefix .Destination "http" }} rel="nofollow noopener noreferrer"{{ end }}>{{ .Text }}</a>
+{{- end -}}
