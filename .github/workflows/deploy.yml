@@ -56,6 +56,11 @@ jobs:
           BASE_URL: ${{ steps.env.outputs.base }}
         run: hugo --minify --gc --baseURL "$BASE_URL"
 
+      - name: Keep the style and scripts of the version online
+        env:
+          BASE_URL: ${{ steps.env.outputs.base }}
+        run: bash .github/keep_previous.sh "$BASE_URL" public
+
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
