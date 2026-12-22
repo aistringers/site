@@ -34,9 +34,10 @@ code { font-size: .9em; }
   border-bottom: 2px solid transparent; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
 .site-header nav a.lang { margin-left: auto; }
-.theme-toggle { font: inherit; font-size: .82rem; color: var(--muted); background: none; border: 1px solid var(--line);
-  border-radius: 999px; padding: .15rem .6rem; cursor: pointer; white-space: nowrap; }
-.theme-toggle:hover { color: var(--fg); border-color: var(--muted); }
+/* Its edge is the colour of the menu, not of the lines: in the dark theme those are almost the background's. */
+.theme-toggle { font: inherit; font-size: .9rem; line-height: 1.5; word-spacing: .2em; color: var(--fg); background: var(--card);
+  border: 1px solid var(--muted); border-radius: 999px; padding: .15rem .75rem; cursor: pointer; white-space: nowrap; }
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 
 .intro { color: var(--muted); font-size: 1rem; }
 .section-title { font-family: var(--sans); font-size: .8rem; font-weight: 700; text-transform: uppercase;
