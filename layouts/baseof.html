@@ -30,6 +30,10 @@
          still in Cloudflare's cache (2026-12-22, the theme button was empty for a minute). */}}
   {{- $script := resources.Get "js/theme.js" | fingerprint }}
   {{- $style := resources.Get "css/site.css" | fingerprint }}
+  {{- $language := resources.Get "js/lang.js" | fingerprint }}
+  {{- $homes := slice }}
+  {{- if and .IsHome (not site.LanguagePrefix) }}{{ range .AllTranslations }}{{ $homes = $homes | append (printf "%s=%s" .Language.Lang .RelPermalink) }}{{ end }}{{ end }}
+  <script src="{{ $language.RelPermalink }}"{{ with $homes }} data-homes="{{ delimit . " " }}"{{ end }}></script>
   <script src="{{ $script.RelPermalink }}"></script>
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 </head>
