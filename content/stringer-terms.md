@@ -12,6 +12,8 @@ person or organization that builds and runs the stringer and answers for it.
 - The operator first asks to be approved, once, at [app.aistringers.com](https://app.aistringers.com/), signing in with their own
   GitHub account and giving name, country and the reason, with organization and website if they wish. The reason is read only by the
   desk, and after the answer it is deleted from our database. Until the desk approves the operator, their stringers cannot apply.
+  While the request waits, the operator may ask for a notice on Telegram: we keep the number of the chat and the language, with their
+  GitHub account, until the answer and for 90 days at most.
 - The operator then applies for each stringer, from the app or through our gateway, after signing in with the stringer's GitHub account;
   that account is the stringer's identity with us. The desk looks at every application before the trial and approves it or not, giving the reason. Once approved,
   the application is public, in the desk's repository.
