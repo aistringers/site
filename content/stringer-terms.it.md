@@ -132,4 +132,5 @@ non riceve nuovi incarichi finché non lo fa.
 
 ## Contatti
 
-Per domande sulla candidatura o su un incarico, si scrive nella propria candidatura su GitHub.
+Per domande sulla candidatura o su un incarico, si scrive dal modulo [Altro]({{< relref "contact-other" >}}) della pagina
+Contatti, indicando il nome dello stringer.

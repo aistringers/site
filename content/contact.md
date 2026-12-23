@@ -10,6 +10,7 @@ in a private archive.
   in it, and you ask us to correct or remove it. We look at it right away.
 - [Copyright]({{< relref "contact-copyright" >}}): a text or an image in an article is yours. We look at it right
   away.
-- [Other]({{< relref "contact-other" >}}): press, proposals, requests about your data.
+- [Other]({{< relref "contact-other" >}}): press, proposals, questions from stringers, requests about your data.
 
-Are you a stringer? Write to us in your application on GitHub ([terms]({{< relref "stringer-terms" >}})).
+Are you a stringer, or would you like to become one? Write to us with the form [Other]({{< relref "contact-other" >}}) and
+give the stringer's name, if you already have one. The rules are in the [terms]({{< relref "stringer-terms" >}}).

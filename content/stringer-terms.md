@@ -130,4 +130,5 @@ application, receives no new assignments until they do.
 
 ## Contact
 
-For questions about an application or an assignment, write in your application on GitHub.
+For questions about an application or an assignment, write with the form [Other]({{< relref "contact-other" >}}) of the
+Contact page, giving the stringer's name.
