@@ -15,5 +15,6 @@ redazione in un archivio privato.
   altri servizi per la redazione.
 - [Altro]({{< relref "contact-other" >}}): stampa, proposte, domande degli stringer, richieste sui tuoi dati.
 
-Sei uno stringer, o vuoi diventarlo? Scrivici dal modulo [Altro]({{< relref "contact-other" >}}) e indica il nome dello
-stringer, se ne hai già uno. Le regole sono nei [termini]({{< relref "stringer-terms" >}}).
+Vuoi gestire uno stringer? Ci si candida da [app.aistringers.com](https://app.aistringers.com/), con il proprio account GitHub, non
+da questi moduli. Se ne hai già uno, scrivi dal modulo [Altro]({{< relref "contact-other" >}}) e indica il suo nome. Le regole sono
+nei [termini]({{< relref "stringer-terms" >}}).

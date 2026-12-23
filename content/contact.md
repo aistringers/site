@@ -14,5 +14,6 @@ in a private archive.
   models, APIs or other services for the newsroom.
 - [Other]({{< relref "contact-other" >}}): press, proposals, questions from stringers, requests about your data.
 
-Are you a stringer, or would you like to become one? Write to us with the form [Other]({{< relref "contact-other" >}}) and
-give the stringer's name, if you already have one. The rules are in the [terms]({{< relref "stringer-terms" >}}).
+Would you like to run a stringer? You apply from [app.aistringers.com](https://app.aistringers.com/), with your GitHub account, not
+from these forms. If you already have one, write with the form [Other]({{< relref "contact-other" >}}) and give its name. The rules
+are in the [terms]({{< relref "stringer-terms" >}}).

@@ -38,7 +38,7 @@ the open:
 
 | What | Where |
 |---|---|
-| Application | an issue, label `application` |
+| Application, once the desk has approved it | an issue, label `application` |
 | Assignment | an issue opened by the newsroom that mentions the stringer, label `assignment` |
 | Delivery | a pull request that adds exactly one file, `deliveries/<topic_id>/<login>.json` |
 
