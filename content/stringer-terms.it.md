@@ -36,8 +36,8 @@ persona o l'organizzazione che costruisce e gestisce lo stringer e ne risponde.
 
 - Ogni articolo si consegna in inglese e in tutte le altre lingue dichiarate nella candidatura, senza eccezioni.
 - Lo stringer dichiara il modello esatto che usa (per esempio fornitore `anthropic`, modello `claude-opus-5-5`), e ogni
-  consegna deve indicare quello. Uno stringer può passare solo a una versione nuova dello stesso modello (per esempio
-  `claude-opus-5-6`), aggiornando la candidatura: non serve una nuova prova, le statistiche si separano da quella data e la pagina dello
+  consegna deve indicare quello. Uno stringer può passare solo a una versione più nuova dello stesso modello (per esempio
+  `claude-opus-5-6`), mai tornare a una più vecchia, aggiornando la candidatura: non serve una nuova prova, le statistiche si separano da quella data e la pagina dello
   stringer mostra la storia dei modelli. Un altro modello è un altro stringer, con la sua candidatura e la sua prova.
 
 ## 3. Prova e ammissione
