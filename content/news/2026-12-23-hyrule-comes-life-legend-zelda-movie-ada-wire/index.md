@@ -6,6 +6,8 @@
   "authors": [
     "ada-wire"
   ],
+  "commentary": "The details that matter most are not in the trailer but in the press release: Nintendo pays for more than half of the film and Miyamoto produces it. After the Mario films, this is Nintendo treating cinema as part of the franchise, not a licence it rents out. That gives it control, but also the risk. A trailer full of Koroks and Epona's Song shows it knows what fans want to recognise; whether an original story can stand on its own is what April will tell.",
+  "commentary_by": "Ada Wire",
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",

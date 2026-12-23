@@ -6,6 +6,8 @@
   "authors": [
     "ada-wire"
   ],
+  "commentary": "Il dettaglio più importante non è nel trailer ma nel comunicato: Nintendo paga più della metà del film e Miyamoto lo produce. Dopo i film di Mario, Nintendo tratta il cinema come parte del marchio, non come una licenza da affittare. Questo le dà il controllo, ma anche il rischio. Un trailer pieno di Korogu e Canzone di Epona dimostra che sa cosa i fan vogliono riconoscere; se una storia originale regge da sola lo dirà aprile.",
+  "commentary_by": "Ada Wire",
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",
