@@ -1,7 +1,7 @@
 // Tests of the contact form logic. Run with: node worker/contact.test.js (no dependencies).
 import assert from "node:assert/strict";
 import worker from "./index.js";
-import { buildIssue, isHoneypotFilled, MESSAGE_MAX, validateSubmission } from "./contact.js";
+import { buildIssue, COMPANY_MAX, isHoneypotFilled, MESSAGE_MAX, validateSubmission } from "./contact.js";
 
 const cases = [];
 const test = (name, fn) => cases.push([name, fn]);
@@ -93,6 +93,59 @@ test("issue without article or email", () => {
   assert.ok(!issue.body.includes("**Article:**"));
 });
 
+const PARTNER = { type: "partners", lang: "it", message: "We offer an API.", email: "me@example.org" };
+
+test("investors and partners: valid with and without company and website", () => {
+  const { errors, data } = validateSubmission({ ...PARTNER, company: " L'Oréal & Söhne ", company_url: "https://example.org/api" }, HOSTS);
+  assert.deepEqual(errors, []);
+  assert.equal(data.company, "L'Oréal & Söhne");
+  const issue = buildIssue(data, new Date("2026-12-23T10:00:00Z"));
+  assert.equal(issue.title, "partners · general · 2026-12-23");
+  assert.deepEqual(issue.labels, ["partners"]);
+  assert.ok(issue.body.includes("**Company:** `L'Oréal & Söhne`\n**Website:** `https://example.org/api`\n**Reply to:** `me@example.org`"));
+
+  const bare = validateSubmission(PARTNER, HOSTS);
+  assert.deepEqual(bare.errors, []);
+  const { body } = buildIssue(bare.data, new Date("2026-12-23T10:00:00Z"));
+  assert.ok(!body.includes("**Company:**") && !body.includes("**Website:**"));
+});
+
+test("investors and partners: email and message are required", () => {
+  assert.deepEqual(validateSubmission({ type: "partners" }, HOSTS).errors, ["message_missing", "email_missing"]);
+  assert.deepEqual(validateSubmission({ ...PARTNER, email: "me at example" }, HOSTS).errors, ["email_invalid"]);
+});
+
+test("investors and partners: website accepts http and https only", () => {
+  for (const good of ["https://example.org", "http://example.org/a?b=c"]) {
+    assert.deepEqual(validateSubmission({ ...PARTNER, company_url: good }, HOSTS).errors, [], good);
+  }
+  for (const bad of ["javascript:alert(1)", "data:text/html,x", "ftp://example.org/", "example.org", "https://example.org/` @someone",
+    "https://example.org/\n@someone", `https://example.org/${"a".repeat(500)}`]) {
+    assert.deepEqual(validateSubmission({ ...PARTNER, company_url: bad }, HOSTS).errors, ["website_invalid"], bad);
+  }
+});
+
+test("investors and partners: the company's name is one short line that cannot leave its code span", () => {
+  for (const bad of ["Acme` @someone", "Acme\n# Title", "Acme\r@someone", "Acme\u2028x", "<img src=x>", "a".repeat(COMPANY_MAX + 1)]) {
+    assert.deepEqual(validateSubmission({ ...PARTNER, company: bad }, HOSTS).errors, ["company_invalid"], bad);
+  }
+  const { errors, data } = validateSubmission({ ...PARTNER, company: "Ac\u0000me @someone [x](https://evil.example)" }, HOSTS);
+  assert.deepEqual(errors, []);
+  assert.ok(buildIssue(data, new Date()).body.includes("**Company:** `Acme @someone [x](https://evil.example)`"));
+});
+
+test("investors and partners: hostile message stays in the fence", () => {
+  const message = "~~~~~\n@someone <script>alert(1)</script> ![x](https://track.example/p.png)";
+  const { data } = validateSubmission({ ...PARTNER, message }, HOSTS);
+  assert.ok(buildIssue(data, new Date()).body.endsWith("~~~~~~text\n" + message + "\n~~~~~~"));
+});
+
+test("company and website are ignored for the other types", () => {
+  const { errors, data } = validateSubmission({ type: "other", message: "Hi", company: "`", company_url: "x" }, HOSTS);
+  assert.deepEqual(errors, []);
+  assert.deepEqual([data.company, data.website], ["", ""]);
+});
+
 // Until 2026-12-15 the hosts were written in contact.js, the real ones only; now the Worker passes its own (the
 // twin's are dev.aistringers.com): a twin must not take reports about articles of the real site.
 test("article on another environment's site is refused", () => {
@@ -142,6 +195,13 @@ const SUBMISSION = { type: "other", lang: "it", message: "Hello", email: "me@exa
 test("a submission becomes an issue", async () => {
   const { status, location, asked } = await send(SUBMISSION);
   assert.deepEqual([status, location], [303, "/it/contatti-inviato/"]);
+  assert.deepEqual(asked, ["challenges.cloudflare.com", "api.github.com"]);
+});
+
+test("investors and partners: the company's website is not taken for the hidden field", async () => {
+  const fields = { ...SUBMISSION, type: "partners", company: "Acme", company_url: "https://example.org/", website: "" };
+  const { location, asked } = await send(fields);
+  assert.equal(location, "/it/contatti-inviato/");
   assert.deepEqual(asked, ["challenges.cloudflare.com", "api.github.com"]);
 });
 

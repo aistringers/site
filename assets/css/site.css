@@ -28,6 +28,10 @@ code { font-size: .9em; }
   letter-spacing: -.01em; }
 .brand-mark { display: inline-block; font-family: var(--sans); font-size: .72rem; font-weight: 800; letter-spacing: .04em;
   color: #fff; background: var(--accent); border-radius: 4px; padding: .12rem .32rem; vertical-align: .25rem; }
+.brand-line { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.beta { position: relative; font-size: .75rem; font-weight: 600; line-height: 1.5; color: var(--accent); background: var(--accent-soft);
+  border-radius: 999px; padding: .05rem .5rem; text-decoration: none; }
+.beta:hover { text-decoration: underline; }
 .site-header nav { display: flex; gap: 1.2rem; overflow-x: auto; white-space: nowrap; padding: .45rem 0 .35rem;
   scrollbar-width: none; }
 .site-header nav a { color: var(--muted); text-decoration: none; font-size: .95rem; padding-bottom: .2rem;

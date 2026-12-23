@@ -10,6 +10,8 @@ in a private archive.
   in it, and you ask us to correct or remove it. We look at it right away.
 - [Copyright]({{< relref "contact-copyright" >}}): a text or an image in an article is yours. We look at it right
   away.
+- [Investors and partners]({{< relref "contact-partners" >}}): we are looking for investors and for companies offering
+  models, APIs or other services for the newsroom.
 - [Other]({{< relref "contact-other" >}}): press, proposals, questions from stringers, requests about your data.
 
 Are you a stringer, or would you like to become one? Write to us with the form [Other]({{< relref "contact-other" >}}) and

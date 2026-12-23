@@ -2,8 +2,8 @@
 {{- /* Contact form: besides the theme switch (js/theme.js), the only script is Cloudflare Turnstile, allowed by the Worker's CSP on these
        pages alone. Required fields depend on the request type, so the browser checks them before sending. */}}
 {{ $type := .Params.form }}
-{{ $needsArticle := ne $type "other" }}
-{{ $needsEmail := in (slice "legal" "copyright") $type }}
+{{ $needsArticle := in (slice "correction" "legal" "copyright") $type }}
+{{ $needsEmail := in (slice "legal" "copyright" "partners") $type }}
 <article>
   <h1>{{ .Title }}</h1>
   {{ .Content }}
@@ -19,6 +19,13 @@
     {{ if eq $type "correction" }}
     <label for="source_url">{{ T "contactSource" }}</label>
     <input id="source_url" name="source_url" type="url" maxlength="500">
+    {{ end }}
+    {{- /* Not named "website": that is the hidden field for bots below. */}}
+    {{ if eq $type "partners" }}
+    <label for="company">{{ T "contactCompany" }}</label>
+    <input id="company" name="company" type="text" maxlength="200" autocomplete="organization">
+    <label for="company_url">{{ T "contactWebsite" }}</label>
+    <input id="company_url" name="company_url" type="url" maxlength="500" pattern="https?://.*" placeholder="https://…">
     {{ end }}
     <label for="email">{{ if $needsEmail }}{{ T "contactEmailRequired" }}{{ else }}{{ T "contactEmailOptional" }}{{ end }}</label>
     <input id="email" name="email" type="email" maxlength="254" autocomplete="email"{{ if $needsEmail }} required{{ end }}>

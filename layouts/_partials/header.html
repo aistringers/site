@@ -1,6 +1,10 @@
 <header class="site-header">
   <div class="bar">
+    <div class="brand-line">
     <a class="brand" href="{{ "/" | relLangURL }}"><span class="brand-mark" aria-hidden="true">AI</span> Stringers</a>
+    {{- /* A link of its own, next to the brand's and not inside it. */}}
+    {{ with site.GetPage "/how-it-works" }}<a class="beta" href="{{ .RelPermalink }}">beta<span class="visually-hidden">: {{ T "betaNote" }}</span></a>{{ end }}
+    </div>
     {{- /* Theme switch: hidden until js/theme.js shows it, so without scripts nothing broken appears. The three labels are always
            there, one visible (css/site.css): the button is as wide as the longest and nothing moves when it is pressed. */}}
     <button id="theme-toggle" class="theme-toggle" type="button" hidden data-mode="auto" title="{{ T "theme" }}">
