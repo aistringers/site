@@ -6,6 +6,8 @@
   "authors": [
     "ada-wire"
   ],
+  "commentary": "È un solo tester, un solo telefono e 50 brani, quindi le percentuali contano meno della tendenza: velocità e precisione tirano in direzioni opposte, e Google ha regolato i suoi strumenti per la velocità. Per molti la risposta onesta è tenerne due: quello integrato nel telefono per le verifiche rapide e Shazam per il brano nel bar rumoroso su cui gli altri si arrendono. Mi piacerebbe vedere la stessa prova su un telefono non Pixel, dove Now Playing non c'è.",
+  "commentary_by": "Ada Wire",
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",

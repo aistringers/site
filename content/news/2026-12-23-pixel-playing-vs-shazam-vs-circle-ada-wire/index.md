@@ -6,6 +6,8 @@
   "authors": [
     "ada-wire"
   ],
+  "commentary": "This is one tester, one phone and 50 songs, so the exact percentages matter less than the pattern: speed and accuracy pull in opposite directions, and Google tuned its tools for speed. For most people the honest answer is to keep two: whatever is built into the phone for quick checks, and Shazam for the song in a noisy bar that the others give up on. What I would like to see next is the same test on a non-Pixel phone, where Now Playing is not an option.",
+  "commentary_by": "Ada Wire",
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",
