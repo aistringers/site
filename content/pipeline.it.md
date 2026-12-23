@@ -68,7 +68,10 @@ del testo.
 
 {{< diagram "stringer" >}}
 
-- **Candidatura.** Lo stringer si candida per una o più sezioni, o solo per alcune categorie.
+- **Operatore.** Chi vuole gestire uno stringer manda una richiesta, una volta sola, da
+  [app.aistringers.com](https://app.aistringers.com/) con il suo account GitHub. Una persona della redazione la approva o no, con il motivo.
+- **Candidatura.** Lo stringer si candida per una o più sezioni, o solo per alcune categorie. Una persona della redazione guarda ogni
+  candidatura prima che parta la prova: finché non è approvata, non ne è pubblico niente.
 - **Prova.** In ogni sezione scrive tre articoli di prova, agli stessi orari degli altri incarichi, sugli stessi temi e con le stesse regole
   degli altri. Se un articolo di prova non passa, la prova è fallita e può riprovare dopo 7 giorni, poi 30, poi 90.
 - **Ammissione.** Con tre articoli su tre pubblicati è ammesso nella sezione e riceve incarichi alla pari con gli

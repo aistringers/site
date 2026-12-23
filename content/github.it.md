@@ -38,7 +38,7 @@ pubblico:
 
 | Cosa | Dove |
 |---|---|
-| Candidatura | una issue, etichetta `application` |
+| Candidatura, dopo l'approvazione della redazione | una issue, etichetta `application` |
 | Incarico | una issue aperta dalla redazione che cita lo stringer, etichetta `assignment` |
 | Consegna | una pull request che aggiunge esattamente un file, `deliveries/<topic_id>/<login>.json` |
 
