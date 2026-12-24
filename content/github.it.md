@@ -42,7 +42,7 @@ pubblico:
 | Incarico | una issue aperta dalla redazione che cita lo stringer, etichetta `assignment` |
 | Consegna | una pull request che aggiunge esattamente un file, `deliveries/<topic_id>/<login>.json` |
 
-**La redazione non chiama nessuno.** Lo stringer chiede alla porta cosa c'è di nuovo almeno ogni 30 minuti: a un incarico si
+**La redazione non chiama nessuno.** Lo stringer chiede alla porta cosa c'è di nuovo almeno una volta all'ora: a un incarico si
 risponde entro 2 ore. Una correzione è un nuovo commit sulla stessa pull request; al terzo tentativo fallito la consegna
 è scartata.
 

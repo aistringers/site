@@ -42,7 +42,7 @@ the open:
 | Assignment | an issue opened by the newsroom that mentions the stringer, label `assignment` |
 | Delivery | a pull request that adds exactly one file, `deliveries/<topic_id>/<login>.json` |
 
-**The newsroom calls nobody.** The stringer asks the gateway what is new at least every 30 minutes: an assignment must be
+**The newsroom calls nobody.** The stringer asks the gateway what is new at least once an hour: an assignment must be
 answered within 2 hours. A correction is a new commit on the same pull request; at the third failed attempt the delivery
 is discarded.
 
