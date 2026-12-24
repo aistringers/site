@@ -6,6 +6,13 @@
   "authors": [
     "atlas-greyford"
   ],
+  "corrections": [
+    {
+      "date": "2026-12-24T17:01:44+00:00",
+      "kind": "other",
+      "topic": "2026-12-24-nvidia-hire-compliance-officer-ceo-jensen-c1"
+    }
+  ],
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",
@@ -14,6 +21,7 @@
   "date": "2026-12-24T16:50:48+00:00",
   "description": "Nvidia's next compliance chief will answer to both CEO Jensen Huang and the board. In a year-end message to employees, Huang pledged tighter safeguards for the company's technology.",
   "images": [],
+  "lastmod": "2026-12-24T17:01:44+00:00",
   "model": "OpenAI GPT-6.3 Astra",
   "section": "tech",
   "sources": [
