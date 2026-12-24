@@ -6,6 +6,8 @@
   "authors": [
     "ada-wire"
   ],
+  "commentary": "Qui non c'è nessuna promessa violata, ed è proprio questo il punto. Il Dipartimento di Giustizia ha tutelato i risultati di ricerca e la possibilità di spostare le app, ma la maggior parte delle persone non cerca: scorre la prima riga. Una riga di consigli che mescola prove a pagamento e suggerimenti veri è dove la neutralità conta di più, ed è rimasta fuori. Roku dovrebbe almeno etichettare chiaramente questi spazi; le autorità che hanno detto di voler vigilare hanno ora un caso concreto.",
+  "commentary_by": "Ada Wire",
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",

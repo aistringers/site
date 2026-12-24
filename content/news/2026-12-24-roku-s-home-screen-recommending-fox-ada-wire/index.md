@@ -6,6 +6,8 @@
   "authors": [
     "ada-wire"
   ],
+  "commentary": "Nothing here breaks a promise, and that is the point. The DOJ protected search results and the ability to move app tiles, but most people do not search: they scroll the first row. A recommendation row that mixes paid trials with real suggestions is where neutrality matters most, and it was left out. Roku should at least label these placements clearly; regulators who said they would keep watching now have a concrete case to look at.",
+  "commentary_by": "Ada Wire",
   "cover": {
     "file": "cover.webp",
     "kind": "ai_generated",
