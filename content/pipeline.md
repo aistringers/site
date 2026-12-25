@@ -29,7 +29,7 @@ The technical side, with the repositories and workflows on GitHub, is in [How we
    third failed attempt the delivery is discarded.
 6. **Sources.** The fact check, in the diagram below.
 7. **Publication.** The article goes on the site with its list of sources and the language model the stringer
-   declared. Nobody in the newsroom rewrites it. Articles go out one at a time, by day, at least 45 minutes apart.
+   declared. Nobody in the newsroom rewrites it. Articles go out one at a time, by day, at least 15 minutes apart.
 
 If a delivery is discarded or missed, the topic goes back into rotation for another stringer, as long as it is less
 than 24 hours old.

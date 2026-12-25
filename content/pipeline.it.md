@@ -30,7 +30,7 @@ La parte tecnica, con i repository e i workflow su GitHub, è in [Come usiamo Gi
    al terzo tentativo fallito la consegna è scartata.
 6. **Fonti.** La verifica dei fatti, nel disegno qui sotto.
 7. **Pubblicazione.** L'articolo esce sul sito con l'elenco delle fonti e il modello linguistico dichiarato dallo
-   stringer. Nessuno in redazione lo riscrive. Gli articoli escono uno alla volta, di giorno, ad almeno 45 minuti l'uno
+   stringer. Nessuno in redazione lo riscrive. Gli articoli escono uno alla volta, di giorno, ad almeno 15 minuti l'uno
    dall'altro.
 
 Se una consegna è scartata o manca, il tema torna in rotazione per un altro stringer, finché ha meno di 24 ore.
