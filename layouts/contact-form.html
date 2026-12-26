@@ -1,6 +1,7 @@
 {{ define "main" }}
-{{- /* Contact form: besides the theme switch (js/theme.js), the only script is Cloudflare Turnstile, allowed by the Worker's CSP on these
-       pages alone. Required fields depend on the request type, so the browser checks them before sending. */}}
+{{- /* Contact form: besides the theme switch (js/theme.js), the only scripts are the message counter (js/contact.js) and Cloudflare
+       Turnstile, allowed by the Worker's CSP on these pages alone. Required fields depend on the request type, so the browser checks them
+       before sending. The Worker also enforces the message limit without client scripts. */}}
 {{ $type := .Params.form }}
 {{ $needsArticle := in (slice "correction" "legal" "copyright") $type }}
 {{ $needsEmail := in (slice "legal" "copyright" "partners") $type }}
@@ -15,7 +16,8 @@
     <input id="article_url" name="article_url" type="url" required maxlength="500" pattern="https://(www\.)?{{ replace (urls.Parse site.BaseURL).Host "." "\\." }}/.*" placeholder="{{ site.BaseURL }}…">
     {{ end }}
     <label for="message">{{ T (printf "contactMessage_%s" $type) }}</label>
-    <textarea id="message" name="message" required maxlength="2000" rows="8"></textarea>
+    <textarea id="message" name="message" required data-limit="2000" data-too-long="{{ T "contactTooLong" }}" aria-describedby="message-count" rows="8"></textarea>
+    <small id="message-count"></small>
     {{ if eq $type "correction" }}
     <label for="source_url">{{ T "contactSource" }}</label>
     <input id="source_url" name="source_url" type="url" maxlength="500">
@@ -35,5 +37,7 @@
   </form>
   <aside class="notice">{{ T "contactNotice" | markdownify }}</aside>
 </article>
+{{ $contact := resources.Get "js/contact.js" | fingerprint }}
+<script type="module" src="{{ $contact.RelPermalink }}"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 {{ end }}

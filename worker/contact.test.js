@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 // Tests of the contact form logic. Run with: node worker/contact.test.js (no dependencies).
 import assert from "node:assert/strict";
 import worker from "./index.js";
@@ -243,6 +245,33 @@ test("when the anti-bot check or GitHub does not answer the visitor lands on the
     const { status, location, logged } = await send(SUBMISSION, answers);
     assert.deepEqual([status, location], [303, "/it/contatti-non-inviato/"]);
     assert.ok(!logged.includes("Hello") && !logged.includes("me@example.org"));
+  }
+});
+
+test("form and worker count the same message code points", () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const template = read("../layouts/contact-form.html");
+  const field = template.match(/<textarea id="message"[^>]*>/)[0];
+  assert.doesNotMatch(field, /maxlength/);
+  const limit = Number(field.match(/data-limit="(\d+)"/)[1]);
+  assert.equal(limit, MESSAGE_MAX);
+  const counter = {};
+  let onInput;
+  const message = {
+    value: "", dataset: { limit, tooLong: "Too long" },
+    addEventListener(event, fn) { if (event === "input") onInput = fn; },
+    setCustomValidity(error) { this.error = error; },
+  };
+  runInNewContext(read("../assets/js/contact.js"), {
+    document: { getElementById: (id) => ({ message, "message-count": counter })[id] },
+  });
+  for (const extra of [0, 1, 0]) {
+    message.value = " " + "a".repeat(limit - 1 + extra) + "😀";
+    onInput();
+    const result = validateSubmission({ type: "other", message: message.value }, HOSTS);
+    assert.equal(result.errors.includes("message_too_long"), Boolean(extra));
+    assert.equal(message.error, extra ? "Too long" : "");
+    assert.equal(counter.textContent, (limit + extra) + " / " + limit);
   }
 });
 

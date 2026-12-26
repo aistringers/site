@@ -55,6 +55,7 @@ contactWebsite = "Website (optional)"
 contactEmailRequired = "Your email, for our reply"
 contactEmailOptional = "Your email, if you want a reply (optional)"
 contactSend = "Send"
+contactTooLong = "Please shorten your message to 2,000 characters or fewer."
 contactNotice = """**Personal data.** We collect only what you write in the form: request type, message, address of the \
 article and, if you give them, your email, company and website. Your IP address is used only to limit submissions and for the anti-bot \
 check, and it is not stored. The data serve only to answer your request: no newsletter, no profiling. They are \

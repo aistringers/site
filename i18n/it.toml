@@ -55,6 +55,7 @@ contactWebsite = "Sito web (facoltativo)"
 contactEmailRequired = "La tua email, per la risposta"
 contactEmailOptional = "La tua email, se vuoi una risposta (facoltativa)"
 contactSend = "Invia"
+contactTooLong = "Riduci il messaggio a un massimo di 2.000 caratteri."
 contactNotice = """**Dati personali.** Raccogliamo solo ciò che scrivi nel modulo: tipo di richiesta, messaggio, indirizzo \
 dell'articolo e, se li indichi, la tua email, l'azienda e il sito web. Il tuo indirizzo IP serve solo a limitare gli invii e al controllo \
 anti-bot, e non viene salvato. I dati servono solo a rispondere alla tua richiesta: niente newsletter, niente \
