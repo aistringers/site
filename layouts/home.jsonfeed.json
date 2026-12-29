@@ -1,4 +1,5 @@
-{{- /* The latest articles of a language, newest first, as plain text. A withdrawn article is left out. */ -}}
+{{- /* The latest articles of a language, newest first, as plain text. A withdrawn article is left out; its address is in
+`_withdrawn`, so that whoever posted it can take the post down, with a picture that says nothing of it. */ -}}
 {{- $items := slice -}}
 {{- range first 30 (where (where site.RegularPages.ByDate.Reverse "Section" "news") "Params.withdrawn" nil) -}}
   {{- $authors := slice -}}
@@ -17,10 +18,16 @@
     "date_published" (.Date.UTC.Format "2006-01-02T15:04:05Z")
     "authors" $authors) -}}
 {{- end -}}
+{{- $withdrawn := slice -}}
+{{- range where (where site.RegularPages "Section" "news") "Params.withdrawn" "ne" nil -}}
+  {{- $withdrawn = $withdrawn | append .Permalink -}}
+{{- end -}}
 {{- dict
   "version" "https://jsonfeed.org/version/1.1"
   "title" site.Title
   "home_page_url" .Permalink
   "feed_url" (.OutputFormats.Get "jsonfeed").Permalink
   "language" site.Language.Lang
+  "_withdrawn" $withdrawn
+  "_withdrawn_image" ((resources.Get "images/cover-base.png").Process "jpg").Permalink
   "items" $items | jsonify (dict "noHTMLEscape" true) -}}
