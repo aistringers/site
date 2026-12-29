@@ -33,7 +33,15 @@ enableRobotsTXT = true
   turnstileSiteKey = "0x4AAAAAAGniT8jG1zD4EpTy"
 
 [outputs]
-  home = ["html", "rss"]
+  home = ["html", "rss", "jsonfeed"]
   section = ["html", "rss"]
   taxonomy = ["html"]
   term = ["html", "rss"]
+
+# feed.json (JSON Feed 1.1), one per language, next to the RSS feed: the latest articles with their authors, for the Worker
+# that posts them on the Telegram channels (gateway, channels/).
+[outputFormats.jsonfeed]
+  mediaType = "application/json"
+  baseName = "feed"
+  isPlainText = true
+  notAlternative = true

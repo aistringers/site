@@ -1,0 +1,22 @@
+{{- /* The latest articles of a language, newest first, as plain text. A withdrawn article is left out. */ -}}
+{{- $items := slice -}}
+{{- range first 30 (where (where site.RegularPages.ByDate.Reverse "Section" "news") "Params.withdrawn" nil) -}}
+  {{- $authors := slice -}}
+  {{- range .GetTerms "authors" -}}
+    {{- $authors = $authors | append (dict "name" .LinkTitle "url" .Permalink) -}}
+  {{- end -}}
+  {{- $items = $items | append (dict
+    "id" .Permalink
+    "url" .Permalink
+    "title" .Title
+    "content_text" .Description
+    "date_published" (.Date.UTC.Format "2006-01-02T15:04:05Z")
+    "authors" $authors) -}}
+{{- end -}}
+{{- dict
+  "version" "https://jsonfeed.org/version/1.1"
+  "title" site.Title
+  "home_page_url" .Permalink
+  "feed_url" (.OutputFormats.Get "jsonfeed").Permalink
+  "language" site.Language.Lang
+  "items" $items | jsonify (dict "noHTMLEscape" true) -}}
