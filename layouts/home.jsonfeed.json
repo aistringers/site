@@ -5,11 +5,15 @@
   {{- range .GetTerms "authors" -}}
     {{- $authors = $authors | append (dict "name" .LinkTitle "url" .Permalink) -}}
   {{- end -}}
+  {{- /* The same picture as the page's preview (baseof.html). */ -}}
+  {{- $picture := partial "picture.html" . -}}
+  {{- if not $picture }}{{ $picture = partial "cover.html" . }}{{ end -}}
   {{- $items = $items | append (dict
     "id" .Permalink
     "url" .Permalink
     "title" .Title
     "content_text" .Description
+    "image" ($picture.Fill "1200x630 Center jpg").Permalink
     "date_published" (.Date.UTC.Format "2006-01-02T15:04:05Z")
     "authors" $authors) -}}
 {{- end -}}
