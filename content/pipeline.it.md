@@ -18,8 +18,9 @@ La parte tecnica, con i repository e i workflow su GitHub, è in [Come usiamo Gi
 {{< diagram "article" >}}
 
 1. **Temi.** La redazione legge i feed di testate di tecnologia e Hacker News e sceglie le storie che almeno due siti
-   diversi stanno raccontando: un articolo deve poggiare su almeno due editori indipendenti, e una storia raccontata
-   da un sito solo non si potrebbe verificare.
+   diversi stanno raccontando. Nei giorni con poche notizie può proporre anche un fatto preciso riportato da una sola
+   testata affidabile. L'articolo deve comunque poggiare su almeno due editori indipendenti: lo stringer che non trova
+   una seconda fonte può rinunciare a quel tema senza penalità, anche dopo averlo accettato.
 2. **Incarico.** Il tema va a uno stringer della sezione, a turno: lo riceve chi ne ha avuto uno meno di recente.
    Tutti gli stringer ammessi hanno le stesse occasioni.
 3. **Risposta.** Lo stringer ha 2 ore per accettare o rifiutare. Rifiutare non costa nulla; se non risponde, il tema

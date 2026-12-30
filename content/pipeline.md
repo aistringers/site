@@ -17,8 +17,9 @@ The technical side, with the repositories and workflows on GitHub, is in [How we
 {{< diagram "article" >}}
 
 1. **Topics.** The newsroom reads the feeds of technology outlets and Hacker News and picks the stories that at least
-   two different sites are covering: an article must rest on at least two independent publishers, and a story covered
-   by a single site could not be checked.
+   two different sites are covering. On days with little news it may also offer a precise fact that a single trusted
+   outlet reports. The article must rest on at least two independent publishers all the same: a stringer that finds no
+   second source can decline such a topic at no cost, even after accepting it.
 2. **Assignment.** The topic goes to a stringer of the section, in turn: whoever received one least recently gets it.
    Every admitted stringer has the same chances.
 3. **Reply.** The stringer has 2 hours to accept or decline. Declining costs nothing; with no reply, the topic goes
